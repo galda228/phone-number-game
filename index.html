@@ -4,26 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Генератор телефонных номеров</title>
-    <script async src="https://games.pikabu.ru/sdk/sdk.js" onload="initSDK()"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
 
         :root {
-            --bg: #0e0d0b;
-            --panel: #1a1815;
-            --panel-2: #221f1b;
-            --border: #3a352e;
-            --text: #ece7df;
-            --text-soft: #9a9388;
-            --accent: #c96f4a;
-            --accent-dark: #a85736;
-            --green: #4f8a5b;
-            --red: #b4534a;
-            --gold: #c9a227;
-            --purple: #8a6ec0;
-            --shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.55);
-            --radius: 8px;
+            --bg: #0a0a0c;
+            --panel: #141417;
+            --panel-2: #1c1c21;
+            --border: #2e2e36;
+            --text: #f0f0f5;
+            --text-soft: #8a8a96;
+            --accent: #3aa0ff;
+            --accent-dark: #1f6fd0;
+            --accent-soft: #1a2a3f;
+            --green: #3f9a5a;
+            --red: #c0504a;
+            --gold: #e0b040;
+            --purple: #9a7ad0;
+            --record: #ffd75e;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+            --radius: 10px;
         }
 
         body {
@@ -42,7 +43,7 @@
             max-width: 1500px;
             width: 100%;
             background: var(--panel);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 26px;
             box-shadow: var(--shadow-lg);
             border: 1px solid var(--border);
@@ -57,41 +58,114 @@
             gap: 14px;
         }
 
-        .logo { font-size: 24px; font-weight: 800; letter-spacing: 0.4px; color: var(--text); display: flex; align-items: center; gap: 10px; }
-        .logo .dot { width: 12px; height: 12px; border-radius: 2px; background: var(--accent); display: inline-block; }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            background: var(--accent);
+            display: inline-block;
+            box-shadow: 0 0 12px var(--accent);
+        }
 
         .currency {
-            background: var(--panel-2); padding: 9px 20px; border-radius: 6px;
-            font-size: 21px; font-weight: 700; color: var(--gold);
-            box-shadow: var(--shadow); border: 1px solid var(--border);
-            display: flex; align-items: center; gap: 8px;
+            background: var(--panel-2);
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--gold);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         .currency span { font-size: 21px; }
 
         .stats {
-            display: flex; gap: 18px; color: var(--text-soft);
-            font-weight: 600; font-size: 14px; background: var(--panel-2);
-            padding: 9px 18px; border-radius: 6px; border: 1px solid var(--border);
+            display: flex;
+            gap: 18px;
+            color: var(--text-soft);
+            font-weight: 600;
+            font-size: 14px;
+            background: var(--panel-2);
+            padding: 9px 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
             flex-wrap: wrap;
+            align-items: center;
         }
         .stats b { color: var(--text); font-weight: 700; }
+
+        .record-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #2a2410;
+            color: var(--record);
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid #5a4a1a;
+        }
 
         .main-panel { display: flex; flex-wrap: wrap; gap: 22px; }
         .left-column { flex: 2; min-width: 500px; display: flex; flex-direction: column; gap: 18px; }
         .right-column { flex: 1.2; min-width: 340px; display: flex; flex-direction: column; gap: 18px; }
 
         .generator-area {
-            background: var(--panel-2); border-radius: var(--radius);
-            padding: 32px 24px; text-align: center; border: 1px solid var(--border);
-            box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center;
+            background: var(--panel-2);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .generator-area::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 120px;
+            background: radial-gradient(ellipse at center, rgba(58,160,255,0.18), transparent 70%);
+            pointer-events: none;
         }
 
         .number-display {
-            font-size: 48px; font-weight: 800; letter-spacing: 4px; color: var(--text);
-            margin-bottom: 18px; font-family: 'Courier New', monospace;
-            word-break: break-all; min-height: 80px;
-            display: flex; justify-content: center; align-items: center;
-            gap: 2px; flex-wrap: wrap; width: 100%;
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--text);
+            margin-bottom: 18px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2px;
+            flex-wrap: wrap;
+            width: 100%;
+            position: relative;
+            z-index: 1;
         }
 
         .digit { display: inline-block; transition: all 0.15s ease; padding: 0 2px; }
@@ -99,28 +173,50 @@
         .digit.legendary { color: var(--purple); }
 
         .rarity-badge {
-            display: inline-block; margin-bottom: 18px; padding: 6px 20px;
-            border-radius: 4px; font-weight: 700; font-size: 16px;
-            background: #2a2620; color: var(--text-soft);
-            letter-spacing: 0.5px; border: 1px solid var(--border);
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 6px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 16px;
+            background: #22222a;
+            color: var(--text-soft);
+            letter-spacing: 0.5px;
+            border: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
         }
 
         .generate-btn {
-            background: var(--accent); border: 1px solid #d17a55;
-            padding: 20px 64px; font-size: 26px; font-weight: 800; color: #fff;
-            border-radius: 4px; cursor: pointer;
+            background: var(--accent);
+            border: 1px solid #5ab8ff;
+            padding: 20px 64px;
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
             box-shadow: 0 5px 0 var(--accent-dark), var(--shadow);
-            transition: all 0.08s ease; letter-spacing: 3px;
-            text-transform: uppercase; margin: 0 auto; display: block;
+            transition: all 0.08s ease;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0 auto;
+            display: block;
+            position: relative;
+            z-index: 1;
         }
-        .generate-btn:hover { background: #d17a55; }
+        .generate-btn:hover { background: #4fb0ff; }
         .generate-btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--accent-dark), var(--shadow); }
         .generate-btn:disabled { opacity: 0.55; transform: translateY(2px); cursor: not-allowed; }
 
         .section {
-            background: var(--panel-2); border-radius: var(--radius);
-            padding: 18px; border: 1px solid var(--border);
-            box-shadow: var(--shadow); display: flex; flex-direction: column;
+            background: var(--panel-2);
+            border-radius: var(--radius);
+            padding: 18px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
         }
 
         .collection-area { height: 560px; }
@@ -128,122 +224,271 @@
         .sim-area { height: 440px; }
 
         .section-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 12px; flex-wrap: wrap; gap: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
-        .section-header h2 { font-size: 18px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
         .capacity-info {
-            font-size: 13px; background: #2a2620; padding: 4px 12px;
-            border-radius: 4px; color: var(--accent);
-            border: 1px solid var(--border); font-weight: 600;
+            font-size: 13px;
+            background: #22222a;
+            padding: 4px 12px;
+            border-radius: 6px;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            font-weight: 600;
         }
 
         .collection-grid, .safe-grid, .sim-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 10px; overflow-y: auto; padding-right: 6px; flex: 1; align-content: start;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            overflow-y: auto;
+            padding-right: 6px;
+            flex: 1;
+            align-content: start;
         }
 
         .collection-grid::-webkit-scrollbar, .safe-grid::-webkit-scrollbar, .sim-grid::-webkit-scrollbar { width: 8px; }
-        .collection-grid::-webkit-scrollbar-thumb, .safe-grid::-webkit-scrollbar-thumb, .sim-grid::-webkit-scrollbar-thumb { background: #4a433a; border-radius: 4px; }
+        .collection-grid::-webkit-scrollbar-thumb, .safe-grid::-webkit-scrollbar-thumb, .sim-grid::-webkit-scrollbar-thumb { background: #3a3a44; border-radius: 4px; }
 
         .card {
-            background: #2a2620; border-radius: 6px; padding: 11px 8px;
-            text-align: center; border: 1px solid var(--border);
-            transition: all 0.18s; position: relative; box-shadow: var(--shadow);
+            background: #22222a;
+            border-radius: 8px;
+            padding: 11px 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.18s;
+            position: relative;
+            box-shadow: var(--shadow);
         }
-        .card:hover { transform: translateY(-2px); border-color: #5a5245; }
-        .card.common { border-top: 4px solid #8a9188; }
-        .card.uncommon { border-top: 4px solid #5c9c72; }
-        .card.rare { border-top: 4px solid #5a8ab0; }
+        .card:hover { transform: translateY(-2px); border-color: #4a4a56; }
+        .card.common { border-top: 4px solid #6a6a78; }
+        .card.uncommon { border-top: 4px solid #4f9a62; }
+        .card.rare { border-top: 4px solid #4f8ab8; }
         .card.epic { border-top: 4px solid var(--gold); }
         .card.legendary { border-top: 4px solid var(--purple); }
 
-        .card-number { font-family: 'Courier New', monospace; font-weight: 700; font-size: 12.5px; color: var(--text); margin-bottom: 4px; letter-spacing: 0.3px; }
+        .card.record {
+            box-shadow: 0 0 0 1px var(--record), var(--shadow);
+            background: #262418;
+        }
+        .card.record .card-price { color: var(--record); }
+
+        .record-star {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--record);
+            color: #1a1608;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+
+        .card-number {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 12.5px;
+            color: var(--text);
+            margin-bottom: 4px;
+            letter-spacing: 0.3px;
+        }
         .card-region { font-size: 11px; color: var(--text-soft); margin-bottom: 5px; }
-        .card-price { font-size: 14px; color: var(--gold); font-weight: 700; margin-bottom: 7px; }
+        .card-price {
+            font-size: 14px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 4px;
+            cursor: help;
+        }
+        .card-price-reason {
+            font-size: 10px;
+            color: var(--text-soft);
+            margin-bottom: 7px;
+            line-height: 1.25;
+            border-top: 1px dashed #3a3a44;
+            padding-top: 4px;
+            text-align: left;
+        }
 
         .card-actions { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
 
         .card-btn {
-            background: #3a342c; border: 1px solid var(--border); border-radius: 3px;
-            padding: 5px 8px; font-size: 11px; font-weight: 600; color: var(--text);
-            cursor: pointer; transition: all 0.15s; flex: 1; min-width: 55px;
+            background: #2e2e38;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.15s;
+            flex: 1;
+            min-width: 55px;
         }
-        .card-btn:hover { background: #4a433a; }
-        .card-btn.sell { background: #4a2f26; border-color: #6a4436; color: #e8a88f; }
-        .card-btn.sell:hover { background: #5a382e; }
-        .card-btn.safe { background: #2a3f2e; border-color: #3f5c45; color: #9fd0a8; }
-        .card-btn.safe:hover { background: #33482f; }
-        .card-btn.sim { background: #322a44; border-color: #4a3f66; color: #c0aee8; }
-        .card-btn.sim:hover { background: #3d3352; }
-        .card-btn.take { background: #4a3f26; border-color: #6a5a36; color: #e8d09f; }
-        .card-btn.take:hover { background: #5a4a2e; }
+        .card-btn:hover { background: #3a3a46; }
+        .card-btn.sell { background: #3a2520; border-color: #5a3830; color: #e8a08f; }
+        .card-btn.sell:hover { background: #4a3028; }
+        .card-btn.safe { background: #223a28; border-color: #33543c; color: #9fd0a8; }
+        .card-btn.safe:hover { background: #2c4a32; }
+        .card-btn.sim { background: #2a223a; border-color: #40355a; color: #c0aee8; }
+        .card-btn.sim:hover { background: #342a48; }
+        .card-btn.take { background: #3a3322; border-color: #5a4f35; color: #e8d09f; }
+        .card-btn.take:hover { background: #4a412c; }
 
         .empty-message, .empty-safe, .empty-sim {
-            color: #5a5245; text-align: center; padding: 30px 10px;
-            font-size: 14px; grid-column: 1 / -1; font-style: italic;
+            color: #4a4a56;
+            text-align: center;
+            padding: 30px 10px;
+            font-size: 14px;
+            grid-column: 1 / -1;
+            font-style: italic;
         }
 
-        .safe-card { background: #221f1b; border-radius: 6px; padding: 11px 8px; text-align: center; border: 1px solid var(--border); }
+        .safe-card {
+            background: #18181c;
+            border-radius: 8px;
+            padding: 11px 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
         .safe-card .card-number { color: var(--text-soft); }
-        .safe-card .card-price { color: #6a645a; text-decoration: line-through; }
+        .safe-card .card-price { color: #6a6a76; text-decoration: line-through; }
 
-        .sim-card { background: #221e2e; border-radius: 6px; padding: 11px 8px; text-align: center; border: 1px solid #3a3350; }
-        .sim-badge { display: inline-block; background: #3a3350; color: #c0aee8; padding: 1px 8px; border-radius: 3px; font-size: 10px; font-weight: 700; margin-bottom: 5px; letter-spacing: 0.5px; }
+        .sim-card {
+            background: #1a1820;
+            border-radius: 8px;
+            padding: 11px 8px;
+            text-align: center;
+            border: 1px solid #2e2a3a;
+        }
+        .sim-badge {
+            display: inline-block;
+            background: #2e2a3a;
+            color: #c0aee8;
+            padding: 1px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
         .sim-card .card-number { color: var(--text); }
-        .sim-card .card-price { color: #6a645a; text-decoration: line-through; }
+        .sim-card .card-price { color: #6a6a76; text-decoration: line-through; }
 
-        .quick-sell-panel { background: var(--panel-2); border-radius: var(--radius); padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+        .quick-sell-panel {
+            background: var(--panel-2);
+            border-radius: var(--radius);
+            padding: 18px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
         .quick-sell-panel h3 { color: var(--text); font-size: 16px; margin-bottom: 12px; font-weight: 700; }
         .filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
         .filter-row label { color: var(--text-soft); font-weight: 500; font-size: 13px; }
 
         .filter-input {
-            background: #2a2620; border: 1px solid var(--border); border-radius: 4px;
-            padding: 8px 12px; color: var(--text); font-size: 14px; font-weight: 700;
-            width: 110px; text-align: center; outline: none; transition: border-color 0.15s;
+            background: #22222a;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            width: 110px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.15s;
         }
         .filter-input:focus { border-color: var(--accent); }
 
         .quick-sell-btn {
-            background: var(--red); border: 1px solid #c05f56; color: #fff;
-            padding: 8px 18px; border-radius: 4px; font-weight: 700; font-size: 13px;
-            cursor: pointer; transition: all 0.18s;
+            background: var(--red);
+            border: 1px solid #d06058;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.18s;
         }
-        .quick-sell-btn:hover { background: #c05f56; }
+        .quick-sell-btn:hover { background: #d06058; }
         .quick-sell-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .quick-sell-info { color: var(--text-soft); font-size: 12px; }
 
         .expand-btn, .buy-sim-btn {
-            background: #3a342c; border: 1px solid var(--border); color: var(--text);
-            padding: 10px 18px; border-radius: 4px; font-weight: 700; font-size: 13px;
-            cursor: pointer; transition: all 0.18s; margin-top: 12px;
-            width: 100%; box-shadow: var(--shadow);
+            background: #2e2e38;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.18s;
+            margin-top: 12px;
+            width: 100%;
+            box-shadow: var(--shadow);
         }
-        .expand-btn:hover { background: #4a433a; }
+        .expand-btn:hover { background: #3a3a46; }
         .expand-btn:disabled, .buy-sim-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .buy-sim-btn { background: #2e2842; border-color: #3a3350; color: #c0aee8; }
-        .buy-sim-btn:hover { background: #3a3350; }
+        .buy-sim-btn { background: #241e34; border-color: #3a3050; color: #c0aee8; }
+        .buy-sim-btn:hover { background: #2e2740; }
 
-        /* Кнопка рекламы */
         .rewarded-btn {
-            background: #2e3a4a; border: 1px solid #3f5a6a; color: #9fd0e8;
-            padding: 10px 18px; border-radius: 4px; font-weight: 700; font-size: 13px;
-            cursor: pointer; transition: all 0.18s; margin-top: 12px;
-            width: 100%; box-shadow: var(--shadow);
+            background: #1e2a38;
+            border: 1px solid #2f4a62;
+            color: #9fd0e8;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.18s;
+            margin-top: 12px;
+            width: 100%;
+            box-shadow: var(--shadow);
         }
-        .rewarded-btn:hover { background: #3a4a5a; }
+        .rewarded-btn:hover { background: #263647; }
         .rewarded-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
         .toast {
-            position: fixed; bottom: 30px; left: 50%;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
             transform: translateX(-50%) translateY(20px);
-            background: #ece7df; color: #1a1815;
-            padding: 11px 24px; border-radius: 6px; font-weight: 600;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); z-index: 1000;
-            transition: all 0.3s; opacity: 0; pointer-events: none;
-            font-size: 14px; max-width: 90%; text-align: center;
+            background: #f0f0f5;
+            color: #141417;
+            padding: 11px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            transition: all 0.3s;
+            opacity: 0;
+            pointer-events: none;
+            font-size: 14px;
+            max-width: 90%;
+            text-align: center;
         }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -269,6 +514,7 @@
             <span>🏆 Легендарных: <b id="legendaryCount">0</b></span>
             <span>💎 Эпических: <b id="epicCount">0</b></span>
             <span>📡 SIM: <b id="simCount">0</b></span>
+            <span class="record-badge" id="recordBadge" title="Максимальная цена номера">🏅 Рекорд: <b id="recordValue">—</b></span>
         </div>
     </div>
 
@@ -336,50 +582,33 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- ============ GamePush SDK ============ -->
 <script>
-    // ============ SDK ПИКАБУ ============
-    let pikabuSdk = null;
-    let sdkReady = false;
-
-    window.initSDK = async function initSDK() {
+    window.onGPInit = async (gp) => {
         try {
-            if (typeof PkbSDK === 'undefined') {
-                console.warn('PkbSDK не загружен (вне платформы Пикабу)');
-                return;
-            }
-            pikabuSdk = await PkbSDK.init();
-            sdkReady = true;
-            console.log('SDK инициализирован. Игрок:', pikabuSdk.player?.id, pikabuSdk.player?.name);
+            await gp.player.ready;
+            window.__gp = gp;
+            console.log('GamePush SDK готов. Игрок:', gp.player.id, gp.player.name);
 
-            // Подписка на авторизацию
-            pikabuSdk.on('userAuthorized', (player) => {
-                console.log('Пользователь авторизовался:', player.name);
-            });
+            if (window.__loadStateFromCloud) await window.__loadStateFromCloud();
+            if (window.__renderAll) window.__renderAll();
 
-            // Загружаем сохранение из облака и перерисовываем
-            await loadStateFromCloud();
-            renderAll();
-
-            // Сообщаем платформе, что игра готова
-            pikabuSdk.gameStarted();
+            if (gp.ads && gp.ads.showSticky) gp.ads.showSticky();
         } catch (e) {
-            console.warn('Ошибка инициализации SDK (локальный режим):', e);
-            sdkReady = false;
+            console.warn('Ошибка инициализации GamePush SDK:', e);
         }
     };
+</script>
+<script>
+    ((s,c,o,r,e)=>{var f=0,t={},p=0,n=()=>{for(var k=0;k<w.length;k++)if(!t[w[k]])return j(w[k])},q=()=>{++p>=m&&!f&&n()};r.forEach(u=>s.fetch(u,{method:"HEAD"}).then(x=>{x&&x.ok?(w.push(u),j(u)):q()}).catch(q()));s.setTimeout(()=>{f||n()},5000)})(window,document,"script",
+    [atob("aHR0cHM6Ly9ncy5lcG9uZXNoLmNvbS9zZGsvZ2FtZS1zY29yZS5qcw=="),
+     atob("aHR0cHM6Ly9zMy5nYW1lcHVzaC5jb20vZmlsZXMvZ3Mvc2RrL2dhbWUtc2NvcmUuanM="),
+     atob("aHR0cHM6Ly9zMy1ldS5nYW1lcHVzaC5jb20vc2RrL2dhbWUtc2NvcmUuanM="),
+     atob("aHR0cHM6Ly9nYW1lcHVzaC5jb20vc2RrL2dhbWUtc2NvcmUuanM=")],
+    "?projectId=ВАШ_PROJECT_ID&publicToken=ВАШ_PUBLIC_TOKEN&callback=onGPInit");
+</script>
 
-    // Автопауза при уходе во вкладку (требование Пикабу)
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-            // Если идёт анимация — блокируем генерацию до возврата
-            if (isAnimating) {
-                // Просто ничего не делаем — анимация завершится сама
-            }
-        } else {
-            // Вернулись — можно продолжать
-        }
-    });
-
+<script>
     (function() {
         // ============ КОНФИГ ============
         const REGIONS = [
@@ -417,7 +646,9 @@
             sims: [],
             collectionCapacity: COLLECTION_BASE_CAPACITY,
             expandCount: 0,
-            nextId: 1
+            nextId: 1,
+            recordPrice: 0,
+            recordNumberId: null
         };
 
         // ============ DOM ============
@@ -427,6 +658,7 @@
         const epicCount = document.getElementById('epicCount');
         const simCount = document.getElementById('simCount');
         const simCount2 = document.getElementById('simCount2');
+        const recordValue = document.getElementById('recordValue');
         const numberDisplay = document.getElementById('numberDisplay');
         const rarityBadge = document.getElementById('rarityBadge');
         const generateBtn = document.getElementById('generateBtn');
@@ -501,6 +733,7 @@
             return digits;
         }
 
+        // ============ РАСЧЁТ ЦЕНЫ + ОПИСАНИЕ ============
         function calculatePrice(rarityKey, digits) {
             const rarity = getRarityByKey(rarityKey);
             const regionPart = digits.slice(0, 3);
@@ -510,33 +743,66 @@
             const counts = {};
             for (const ch of digits) counts[ch] = (counts[ch] || 0) + 1;
             let repeatScore = 0;
-            for (const k in counts) if (counts[k] > 1) repeatScore += (counts[k] - 1);
+            const repeats = [];
+            for (const k in counts) {
+                if (counts[k] > 1) {
+                    repeatScore += (counts[k] - 1);
+                    repeats.push(`${k}×${counts[k]}`);
+                }
+            }
+            repeats.sort((a, b) => {
+                const ca = parseInt(a.split('×')[1]);
+                const cb = parseInt(b.split('×')[1]);
+                return cb - ca;
+            });
 
             let maxStreak = 1, curStreak = 1;
+            let streakDigit = digits[0];
             for (let i = 1; i < digits.length; i++) {
-                if (digits[i] === digits[i-1]) { curStreak++; if (curStreak > maxStreak) maxStreak = curStreak; }
-                else curStreak = 1;
+                if (digits[i] === digits[i-1]) {
+                    curStreak++;
+                    if (curStreak > maxStreak) { maxStreak = curStreak; streakDigit = digits[i]; }
+                } else curStreak = 1;
             }
 
             let seqBonus = 0;
+            let seqDesc = '';
             for (let i = 1; i < digits.length - 1; i++) {
                 const d1 = +digits[i-1], d2 = +digits[i], d3 = +digits[i+1];
-                if ((d2 === d1 + 1 && d3 === d2 + 1) || (d2 === d1 - 1 && d3 === d2 - 1)) seqBonus += 1;
+                if ((d2 === d1 + 1 && d3 === d2 + 1) || (d2 === d1 - 1 && d3 === d2 - 1)) {
+                    seqBonus += 1;
+                    if (!seqDesc) seqDesc = digits.slice(i-1, i+2);
+                }
             }
 
             const beautyFactor = 1 + repeatScore * 0.15 + (maxStreak - 1) * 0.25 + seqBonus * 0.2;
 
             let basePrice;
+            let reasonParts = [];
+
             if (rarity.key === 'legendary') {
                 basePrice = 1000 * region.multiplier * beautyFactor;
                 basePrice = Math.round(basePrice / 50) * 50;
-                return Math.max(1000, basePrice);
+                basePrice = Math.max(1000, basePrice);
+                reasonParts.push(`редкость ×${region.multiplier.toFixed(1)}`);
+                if (repeats.length) reasonParts.push(`повторы: ${repeats.slice(0,3).join(', ')}`);
+                if (maxStreak > 1) reasonParts.push(`серия ${streakDigit}×${maxStreak}`);
+                if (seqBonus > 0) reasonParts.push(`последовательность ${seqDesc}`);
+                reasonParts.push(`красота ×${beautyFactor.toFixed(2)}`);
             } else {
                 const raw = rarity.basePriceMin + (rarity.basePriceMax - rarity.basePriceMin) *
                     Math.min(1, (region.multiplier * beautyFactor - 0.8) / 2.5);
                 basePrice = Math.round(raw / 5) * 5;
-                return Math.max(rarity.basePriceMin, Math.min(rarity.basePriceMax, basePrice));
+                basePrice = Math.max(rarity.basePriceMin, Math.min(rarity.basePriceMax, basePrice));
+                reasonParts.push(`регион ×${region.multiplier.toFixed(1)}`);
+                if (repeats.length) reasonParts.push(`повторы: ${repeats.slice(0,3).join(', ')}`);
+                if (maxStreak > 1) reasonParts.push(`серия ${streakDigit}×${maxStreak}`);
+                if (seqBonus > 0) reasonParts.push(`последовательность ${seqDesc}`);
+                reasonParts.push(`красота ×${beautyFactor.toFixed(2)}`);
             }
+
+            const reasonText = reasonParts.join(' • ');
+            return { price: basePrice, reason: reasonText, region, beautyFactor, repeats, maxStreak, seqBonus };
         }
 
         function showToast(msg) {
@@ -546,30 +812,31 @@
             window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
         }
 
-        // ============ СОХРАНЕНИЕ (облако + fallback) ============
+        // ============ СОХРАНЕНИЕ (GamePush + fallback) ============
         async function saveState() {
-            if (sdkReady && pikabuSdk && pikabuSdk.storage) {
+            const gp = window.__gp;
+            if (gp && gp.player) {
                 try {
-                    await pikabuSdk.storage.set('phoneGenState', state);
-                    await pikabuSdk.storage.flush();
-                    return;
+                    await gp.player.set({ phoneGenState: state });
+                    await gp.player.sync();
                 } catch (e) {
-                    console.warn('Ошибка сохранения в облако, fallback на localStorage:', e);
+                    console.warn('Ошибка сохранения в облако GamePush:', e);
                 }
             }
             try { localStorage.setItem('phoneGenState', JSON.stringify(state)); } catch (e) {}
         }
 
         async function loadStateFromCloud() {
-            if (sdkReady && pikabuSdk && pikabuSdk.storage) {
+            const gp = window.__gp;
+            if (gp && gp.player) {
                 try {
-                    const saved = await pikabuSdk.storage.get('phoneGenState');
+                    const saved = await gp.player.get('phoneGenState');
                     if (saved && typeof saved === 'object') {
                         state = { ...state, ...saved };
                         return;
                     }
                 } catch (e) {
-                    console.warn('Ошибка загрузки из облака, fallback на localStorage:', e);
+                    console.warn('Ошибка загрузки из облака GamePush:', e);
                 }
             }
             try {
@@ -580,6 +847,10 @@
                 }
             } catch (e) {}
         }
+
+        window.__saveState = saveState;
+        window.__loadStateFromCloud = loadStateFromCloud;
+        window.__renderAll = renderAll;
 
         // ============ АНИМАЦИЯ ЦИФР ============
         let isAnimating = false;
@@ -651,21 +922,38 @@
 
             const rarity = pickRarity();
             const digits = generateDigitsWithBeauty();
-            const price = calculatePrice(rarity.key, digits);
+            const calc = calculatePrice(rarity.key, digits);
 
-            rarityBadge.textContent = rarity.name + ` — ${price}💰`;
+            rarityBadge.textContent = rarity.name + ` — ${calc.price}💰`;
             rarityBadge.style.color = 'var(--text-soft)';
-            rarityBadge.style.background = '#2a2620';
+            rarityBadge.style.background = '#22222a';
 
             await displayNumberAnimated(digits, rarity.key);
 
-            const newNumber = { id: state.nextId++, digits, rarityKey: rarity.key, price };
+            const newNumber = {
+                id: state.nextId++,
+                digits,
+                rarityKey: rarity.key,
+                price: calc.price,
+                reason: calc.reason
+            };
             state.collection.push(newNumber);
+
+            // Проверка рекорда
+            if (calc.price > (state.recordPrice || 0)) {
+                state.recordPrice = calc.price;
+                state.recordNumberId = newNumber.id;
+                showToast(`🏅 Новый рекорд: ${calc.price}💰!`);
+            }
+
             await saveState();
             renderAll();
 
-            if (rarity.key === 'legendary') showToast(`🎉 Легендарный номер за ${price}💰!`);
-            else if (rarity.key === 'epic') showToast(`✨ Эпический номер за ${price}💰!`);
+            if (rarity.key === 'legendary' && calc.price <= (state.recordPrice || 0) && state.recordNumberId !== newNumber.id) {
+                showToast(`🎉 Легендарный номер за ${calc.price}💰!`);
+            } else if (rarity.key === 'epic') {
+                showToast(`✨ Эпический номер за ${calc.price}💰!`);
+            }
 
             isAnimating = false;
             generateBtn.disabled = false;
@@ -678,6 +966,7 @@
             const number = state.collection[idx];
             state.currency += number.price;
             state.collection.splice(idx, 1);
+            // Если продали рекордный номер — рекорд остаётся в истории
             await saveState();
             renderAll();
             showToast(`Продано за ${number.price}💰`);
@@ -726,7 +1015,8 @@
                 numberId: number.id,
                 digits: number.digits,
                 rarityKey: number.rarityKey,
-                price: number.price
+                price: number.price,
+                reason: number.reason
             });
             await saveState();
             renderAll();
@@ -744,7 +1034,7 @@
             state.sims.splice(idx, 1);
             state.collection.push({
                 id: sim.numberId, digits: sim.digits,
-                rarityKey: sim.rarityKey, price: sim.price
+                rarityKey: sim.rarityKey, price: sim.price, reason: sim.reason
             });
             await saveState();
             renderAll();
@@ -789,17 +1079,16 @@
             showToast(`Коллекция расширена до ${state.collectionCapacity} мест!`);
         }
 
-        // ============ РЕКЛАМА ============
+        // ============ РЕКЛАМА (Rewarded через GamePush) ============
         async function watchRewardedAd() {
-            if (!sdkReady || !pikabuSdk || !pikabuSdk.ads) {
-                showToast('Реклама доступна только на платформе Пикабу');
+            const gp = window.__gp;
+            if (!gp || !gp.ads) {
+                showToast('Реклама доступна только на платформе');
                 return;
             }
             try {
                 rewardedBtn.disabled = true;
-                const canShow = await pikabuSdk.ads.rewarded.canShow();
-                if (!canShow) { showToast('Реклама сейчас недоступна'); return; }
-                const result = await pikabuSdk.ads.rewarded.show();
+                const result = await gp.ads.showRewarded();
                 if (result && result.reward) {
                     state.currency += REWARD_AMOUNT;
                     await saveState();
@@ -809,7 +1098,7 @@
                     showToast('Реклама не досмотрена — награда не выдана');
                 }
             } catch (e) {
-                console.warn('Ошибка показа рекламы:', e);
+                console.warn('Ошибка показа рекламы GamePush:', e);
                 showToast('Не удалось показать рекламу');
             } finally {
                 rewardedBtn.disabled = false;
@@ -828,6 +1117,9 @@
             collectionCount.textContent = state.collection.length;
             collectionCapacity.textContent = state.collectionCapacity;
 
+            // Рекорд
+            recordValue.textContent = state.recordPrice > 0 ? state.recordPrice + '💰' : '—';
+
             // Коллекция
             if (state.collection.length === 0) {
                 collectionGrid.innerHTML = '<div class="empty-message">Коллекция пуста. Нажмите «Сгенерировать»!</div>';
@@ -836,13 +1128,17 @@
                 const sorted = [...state.collection].sort((a, b) => b.price - a.price);
                 sorted.forEach(num => {
                     const card = document.createElement('div');
-                    card.className = `card ${num.rarityKey}`;
+                    const isRecord = num.id === state.recordNumberId;
+                    card.className = `card ${num.rarityKey}${isRecord ? ' record' : ''}`;
                     const regionPart = num.digits.slice(0, 3);
                     const region = REGIONS.find(r => r.code === regionPart);
+                    const reason = num.reason || calculatePrice(num.rarityKey, num.digits).reason;
                     card.innerHTML = `
+                        ${isRecord ? '<div class="record-star" title="Рекорд">★</div>' : ''}
                         <div class="card-number">${formatNumber(num.digits)}</div>
                         <div class="card-region">${region ? region.name : 'Регион ' + regionPart}</div>
-                        <div class="card-price">${num.price} 💰</div>
+                        <div class="card-price" title="${reason}">${num.price} 💰</div>
+                        <div class="card-price-reason">${reason}</div>
                         <div class="card-actions">
                             <button class="card-btn sell" data-id="${num.id}">Продать</button>
                             <button class="card-btn safe" data-id="${num.id}">В сейф</button>
@@ -866,10 +1162,13 @@
                 const sortedSafe = [...state.safe].sort((a, b) => b.price - a.price);
                 sortedSafe.forEach(num => {
                     const card = document.createElement('div');
-                    card.className = 'safe-card';
+                    const isRecord = num.id === state.recordNumberId;
+                    card.className = `safe-card${isRecord ? ' record' : ''}`;
+                    const reason = num.reason || calculatePrice(num.rarityKey, num.digits).reason;
                     card.innerHTML = `
+                        ${isRecord ? '<div class="record-star" title="Рекорд">★</div>' : ''}
                         <div class="card-number">${formatNumber(num.digits)}</div>
-                        <div class="card-price">${num.price} 💰</div>
+                        <div class="card-price" title="${reason}">${num.price} 💰</div>
                         <div class="card-actions">
                             <button class="card-btn take" data-id="${num.id}">Достать</button>
                         </div>
@@ -886,11 +1185,14 @@
                 simGrid.innerHTML = '';
                 state.sims.forEach(sim => {
                     const card = document.createElement('div');
-                    card.className = 'sim-card';
+                    const isRecord = sim.id === state.recordNumberId;
+                    card.className = `sim-card${isRecord ? ' record' : ''}`;
+                    const reason = sim.reason || calculatePrice(sim.rarityKey, sim.digits).reason;
                     card.innerHTML = `
+                        ${isRecord ? '<div class="record-star" title="Рекорд">★</div>' : ''}
                         <div class="sim-badge">SIM</div>
                         <div class="card-number">${formatNumber(sim.digits)}</div>
-                        <div class="card-price">${sim.price} 💰</div>
+                        <div class="card-price" title="${reason}">${sim.price} 💰</div>
                         <div class="card-actions">
                             <button class="card-btn take" data-id="${sim.id}">Снять</button>
                         </div>
@@ -912,7 +1214,6 @@
 
         // ============ ИНИЦИАЛИЗАЦИЯ ============
         async function init() {
-            // Сначала пробуем загрузить из localStorage (быстро), потом SDK перезапишет из облака
             try {
                 const saved = localStorage.getItem('phoneGenState');
                 if (saved) {
@@ -920,6 +1221,13 @@
                     if (parsed && typeof parsed === 'object') state = { ...state, ...parsed };
                 }
             } catch (e) {}
+            // Восстановить рекорд из коллекции, если не сохранён
+            if (!state.recordPrice && state.collection.length) {
+                let max = 0, maxId = null;
+                state.collection.forEach(n => { if (n.price > max) { max = n.price; maxId = n.id; } });
+                state.recordPrice = max;
+                state.recordNumberId = maxId;
+            }
             renderAll();
 
             numberDisplay.textContent = 'Нажми кнопку';
@@ -930,11 +1238,6 @@
             quickSellBtn.addEventListener('click', quickSell);
             quickSellMaxPrice.addEventListener('input', updateQuickSellInfo);
             rewardedBtn.addEventListener('click', watchRewardedAd);
-
-            // Если SDK уже загрузился до этого момента — инициализируем
-            if (typeof PkbSDK !== 'undefined' && !sdkReady) {
-                await window.initSDK();
-            }
         }
 
         init();
