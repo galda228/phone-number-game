@@ -16,12 +16,12 @@
             --text-soft: #8a8a96;
             --accent: #3aa0ff;
             --accent-dark: #1f6fd0;
-            --accent-soft: #1a2a3f;
             --green: #3f9a5a;
             --red: #c0504a;
             --gold: #e0b040;
             --purple: #9a7ad0;
             --record: #ffd75e;
+            --ghost: #ff2a2a;
             --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
             --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
             --radius: 10px;
@@ -37,14 +37,15 @@
             align-items: flex-start;
             padding: 24px 16px;
             line-height: 1.4;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .game-container {
-            max-width: 1500px;
+            max-width: 1700px;
             width: 100%;
             background: var(--panel);
             border-radius: 16px;
-            padding: 26px;
+            padding: 24px;
             box-shadow: var(--shadow-lg);
             border: 1px solid var(--border);
         }
@@ -53,9 +54,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 12px;
         }
 
         .logo {
@@ -93,12 +94,12 @@
 
         .stats {
             display: flex;
-            gap: 18px;
+            gap: 14px;
             color: var(--text-soft);
             font-weight: 600;
-            font-size: 14px;
+            font-size: 13px;
             background: var(--panel-2);
-            padding: 9px 18px;
+            padding: 8px 16px;
             border-radius: 8px;
             border: 1px solid var(--border);
             flex-wrap: wrap;
@@ -119,14 +120,14 @@
             border: 1px solid #5a4a1a;
         }
 
-        .main-panel { display: flex; flex-wrap: wrap; gap: 22px; }
-        .left-column { flex: 2; min-width: 500px; display: flex; flex-direction: column; gap: 18px; }
-        .right-column { flex: 1.2; min-width: 340px; display: flex; flex-direction: column; gap: 18px; }
+        .main-panel { display: flex; flex-wrap: wrap; gap: 18px; }
+        .left-column { flex: 2; min-width: 500px; display: flex; flex-direction: column; gap: 16px; }
+        .right-column { flex: 1.2; min-width: 340px; display: flex; flex-direction: column; gap: 16px; }
 
         .generator-area {
             background: var(--panel-2);
             border-radius: var(--radius);
-            padding: 32px 24px;
+            padding: 26px 22px;
             text-align: center;
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
@@ -143,21 +144,21 @@
             top: -60px;
             left: 50%;
             transform: translateX(-50%);
-            width: 400px;
+            width: 420px;
             height: 120px;
             background: radial-gradient(ellipse at center, rgba(58,160,255,0.18), transparent 70%);
             pointer-events: none;
         }
 
         .number-display {
-            font-size: 48px;
+            font-size: 44px;
             font-weight: 800;
             letter-spacing: 4px;
             color: var(--text);
-            margin-bottom: 18px;
+            margin-bottom: 12px;
             font-family: 'Courier New', monospace;
             word-break: break-all;
-            min-height: 80px;
+            min-height: 72px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -168,17 +169,20 @@
             z-index: 1;
         }
 
-        .digit { display: inline-block; transition: all 0.15s ease; padding: 0 2px; }
+        .digit { display: inline-block; transition: transform 0.15s ease; padding: 0 2px; will-change: transform; }
         .digit.epic { color: var(--gold); }
         .digit.legendary { color: var(--purple); }
+        .digit.ghost { color: var(--ghost); }
+        .digit.mythic { color: #ff7a00; }
+        .digit.cosmic { color: #00e0ff; }
 
         .rarity-badge {
             display: inline-block;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
             padding: 6px 20px;
             border-radius: 6px;
             font-weight: 700;
-            font-size: 16px;
+            font-size: 15px;
             background: #22222a;
             color: var(--text-soft);
             letter-spacing: 0.5px;
@@ -187,52 +191,80 @@
             z-index: 1;
         }
 
+        .region-select-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        .region-select-row label { color: var(--text-soft); font-size: 13px; font-weight: 600; }
+        .region-select {
+            background: #22222a;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            max-width: 260px;
+        }
+        .region-select:focus { border-color: var(--accent); }
+
         .generate-btn {
             background: var(--accent);
             border: 1px solid #5ab8ff;
-            padding: 20px 64px;
-            font-size: 26px;
+            padding: 18px 60px;
+            font-size: 24px;
             font-weight: 800;
             color: #fff;
             border-radius: 6px;
             cursor: pointer;
             box-shadow: 0 5px 0 var(--accent-dark), var(--shadow);
-            transition: all 0.08s ease;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
             letter-spacing: 3px;
             text-transform: uppercase;
             margin: 0 auto;
             display: block;
             position: relative;
             z-index: 1;
+            touch-action: manipulation;
         }
         .generate-btn:hover { background: #4fb0ff; }
         .generate-btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--accent-dark), var(--shadow); }
-        .generate-btn:disabled { opacity: 0.55; transform: translateY(2px); cursor: not-allowed; }
 
         .section {
             background: var(--panel-2);
             border-radius: var(--radius);
-            padding: 18px;
+            padding: 16px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
         }
 
-        .collection-area { height: 560px; }
-        .safe-area { height: 440px; }
-        .sim-area { height: 440px; }
+        .collection-area { height: 540px; }
+        .safe-area { height: 340px; }
+        .sim-area { height: 340px; }
+        .tasks-area { height: 360px; }
+        .achievements-area { height: 360px; }
+        .upgrades-area { height: 300px; }
+        .leaderboard-area { height: 300px; }
 
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
         .section-header h2 {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
             color: var(--text);
             display: flex;
@@ -241,16 +273,17 @@
         }
 
         .capacity-info {
-            font-size: 13px;
+            font-size: 12px;
             background: #22222a;
-            padding: 4px 12px;
+            padding: 4px 10px;
             border-radius: 6px;
             color: var(--accent);
             border: 1px solid var(--border);
             font-weight: 600;
         }
 
-        .collection-grid, .safe-grid, .sim-grid {
+        .collection-grid, .safe-grid, .sim-grid, .tasks-grid,
+        .achievements-grid, .leaderboard-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
             gap: 10px;
@@ -258,20 +291,28 @@
             padding-right: 6px;
             flex: 1;
             align-content: start;
+            contain: layout style;
         }
 
-        .collection-grid::-webkit-scrollbar, .safe-grid::-webkit-scrollbar, .sim-grid::-webkit-scrollbar { width: 8px; }
-        .collection-grid::-webkit-scrollbar-thumb, .safe-grid::-webkit-scrollbar-thumb, .sim-grid::-webkit-scrollbar-thumb { background: #3a3a44; border-radius: 4px; }
+        .tasks-grid, .achievements-grid, .leaderboard-grid { grid-template-columns: 1fr; }
+
+        .collection-grid::-webkit-scrollbar, .safe-grid::-webkit-scrollbar,
+        .sim-grid::-webkit-scrollbar, .tasks-grid::-webkit-scrollbar,
+        .achievements-grid::-webkit-scrollbar, .leaderboard-grid::-webkit-scrollbar { width: 8px; }
+        .collection-grid::-webkit-scrollbar-thumb, .safe-grid::-webkit-scrollbar-thumb,
+        .sim-grid::-webkit-scrollbar-thumb, .tasks-grid::-webkit-scrollbar-thumb,
+        .achievements-grid::-webkit-scrollbar-thumb, .leaderboard-grid::-webkit-scrollbar-thumb { background: #3a3a44; border-radius: 4px; }
 
         .card {
             background: #22222a;
             border-radius: 8px;
-            padding: 11px 8px;
+            padding: 10px 7px;
             text-align: center;
             border: 1px solid var(--border);
-            transition: all 0.18s;
+            transition: transform 0.18s, border-color 0.18s;
             position: relative;
             box-shadow: var(--shadow);
+            contain: layout style;
         }
         .card:hover { transform: translateY(-2px); border-color: #4a4a56; }
         .card.common { border-top: 4px solid #6a6a78; }
@@ -279,6 +320,21 @@
         .card.rare { border-top: 4px solid #4f8ab8; }
         .card.epic { border-top: 4px solid var(--gold); }
         .card.legendary { border-top: 4px solid var(--purple); }
+        .card.mythic { border-top: 4px solid #ff7a00; }
+        .card.cosmic { border-top: 4px solid #00e0ff; }
+
+        .card.ghost {
+            background: #050505;
+            border: 2px solid var(--ghost);
+            border-top: 4px solid var(--ghost);
+            box-shadow: 0 0 14px rgba(255, 42, 42, 0.35), var(--shadow);
+        }
+        .card.ghost .card-number { color: #ff6a6a; }
+        .card.ghost .card-price { color: #ff8a8a; }
+        .card.ghost .card-region { color: #b85a5a; }
+        .card.ghost .card-price-reason { color: #a05050; border-top-color: #5a2020; }
+        .card.ghost .card-btn { background: #2a0a0a; border-color: #5a1a1a; color: #ff9a9a; }
+        .card.ghost .card-btn:hover { background: #3a1010; }
 
         .card.record {
             box-shadow: 0 0 0 1px var(--record), var(--shadow);
@@ -306,26 +362,26 @@
         .card-number {
             font-family: 'Courier New', monospace;
             font-weight: 700;
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--text);
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             letter-spacing: 0.3px;
         }
-        .card-region { font-size: 11px; color: var(--text-soft); margin-bottom: 5px; }
+        .card-region { font-size: 10px; color: var(--text-soft); margin-bottom: 4px; }
         .card-price {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--gold);
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             cursor: help;
         }
         .card-price-reason {
-            font-size: 10px;
+            font-size: 9.5px;
             color: var(--text-soft);
-            margin-bottom: 7px;
-            line-height: 1.25;
+            margin-bottom: 6px;
+            line-height: 1.2;
             border-top: 1px dashed #3a3a44;
-            padding-top: 4px;
+            padding-top: 3px;
             text-align: left;
         }
 
@@ -335,14 +391,15 @@
             background: #2e2e38;
             border: 1px solid var(--border);
             border-radius: 4px;
-            padding: 5px 8px;
-            font-size: 11px;
+            padding: 4px 7px;
+            font-size: 10.5px;
             font-weight: 600;
             color: var(--text);
             cursor: pointer;
-            transition: all 0.15s;
+            transition: background 0.15s;
             flex: 1;
-            min-width: 55px;
+            min-width: 50px;
+            touch-action: manipulation;
         }
         .card-btn:hover { background: #3a3a46; }
         .card-btn.sell { background: #3a2520; border-color: #5a3830; color: #e8a08f; }
@@ -363,23 +420,18 @@
             font-style: italic;
         }
 
-        .safe-card {
+        .safe-card, .sim-card {
             background: #18181c;
             border-radius: 8px;
-            padding: 11px 8px;
+            padding: 10px 7px;
             text-align: center;
             border: 1px solid var(--border);
+            contain: layout style;
         }
         .safe-card .card-number { color: var(--text-soft); }
         .safe-card .card-price { color: #6a6a76; text-decoration: line-through; }
 
-        .sim-card {
-            background: #1a1820;
-            border-radius: 8px;
-            padding: 11px 8px;
-            text-align: center;
-            border: 1px solid #2e2a3a;
-        }
+        .sim-card { background: #1a1820; border-color: #2e2a3a; }
         .sim-badge {
             display: inline-block;
             background: #2e2a3a;
@@ -388,32 +440,168 @@
             border-radius: 4px;
             font-size: 10px;
             font-weight: 700;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             letter-spacing: 0.5px;
         }
         .sim-card .card-number { color: var(--text); }
         .sim-card .card-price { color: #6a6a76; text-decoration: line-through; }
 
+        .safe-card.ghost, .sim-card.ghost {
+            background: #050505;
+            border: 2px solid var(--ghost);
+        }
+        .safe-card.ghost .card-number, .sim-card.ghost .card-number { color: #ff6a6a; }
+        .safe-card.ghost .card-price, .sim-card.ghost .card-price { color: #ff8a8a; }
+
+        /* Задания и достижения */
+        .task-item, .ach-item {
+            background: #22222a;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .task-item.done, .ach-item.done { border-color: #3f9a5a; background: #1a2620; }
+        .task-item.claimed, .ach-item.claimed { opacity: 0.6; }
+        .task-title, .ach-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .task-desc, .ach-desc { font-size: 11.5px; color: var(--text-soft); }
+        .task-progress-row { display: flex; align-items: center; gap: 8px; }
+        .task-progress-bar {
+            flex: 1;
+            height: 7px;
+            background: #2e2e38;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .task-progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.25s;
+        }
+        .task-reward { font-size: 11.5px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+        .task-claim-btn {
+            background: var(--green);
+            border: 1px solid #5abf7a;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s;
+            align-self: flex-start;
+            touch-action: manipulation;
+        }
+        .task-claim-btn:hover { background: #4ab06a; }
+        .task-claim-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Лидерборд */
+        .lb-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 10px;
+            background: #22222a;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .lb-rank { font-weight: 800; color: var(--gold); width: 26px; text-align: center; }
+        .lb-number { font-family: 'Courier New', monospace; font-weight: 700; flex: 1; }
+        .lb-price { font-weight: 700; color: var(--gold); }
+
+        /* Улучшения */
+        .upgrade-item {
+            background: #22222a;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .upgrade-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+        }
+        .upgrade-desc { font-size: 11.5px; color: var(--text-soft); }
+        .upgrade-btn {
+            background: #2a3a5a;
+            border: 1px solid #3f5a8a;
+            color: #9fc8ff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            align-self: flex-start;
+            touch-action: manipulation;
+        }
+        .upgrade-btn:hover { background: #34486e; }
+        .upgrade-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        /* Ежедневная награда */
+        .daily-reward-banner {
+            background: linear-gradient(135deg, #1a2a3f, #1a1a2a);
+            border: 1px solid #2f4a62;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .daily-reward-text { color: #9fd0e8; font-weight: 600; font-size: 13px; }
+        .daily-reward-btn {
+            background: var(--accent);
+            border: 1px solid #5ab8ff;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .daily-reward-btn:hover { background: #4fb0ff; }
+        .daily-reward-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
         .quick-sell-panel {
             background: var(--panel-2);
             border-radius: var(--radius);
-            padding: 18px;
+            padding: 16px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
         }
-        .quick-sell-panel h3 { color: var(--text); font-size: 16px; margin-bottom: 12px; font-weight: 700; }
-        .filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-        .filter-row label { color: var(--text-soft); font-weight: 500; font-size: 13px; }
+        .quick-sell-panel h3 { color: var(--text); font-size: 15px; margin-bottom: 10px; font-weight: 700; }
+        .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+        .filter-row label { color: var(--text-soft); font-weight: 500; font-size: 12.5px; }
 
         .filter-input {
             background: #22222a;
             border: 1px solid var(--border);
             border-radius: 6px;
-            padding: 8px 12px;
+            padding: 7px 11px;
             color: var(--text);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
-            width: 110px;
+            width: 100px;
             text-align: center;
             outline: none;
             transition: border-color 0.15s;
@@ -424,12 +612,13 @@
             background: var(--red);
             border: 1px solid #d06058;
             color: #fff;
-            padding: 8px 18px;
+            padding: 7px 16px;
             border-radius: 6px;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 12.5px;
             cursor: pointer;
-            transition: all 0.18s;
+            transition: background 0.18s;
+            touch-action: manipulation;
         }
         .quick-sell-btn:hover { background: #d06058; }
         .quick-sell-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -439,15 +628,16 @@
             background: #2e2e38;
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 10px 18px;
+            padding: 9px 16px;
             border-radius: 6px;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 12.5px;
             cursor: pointer;
-            transition: all 0.18s;
-            margin-top: 12px;
+            transition: background 0.18s;
+            margin-top: 10px;
             width: 100%;
             box-shadow: var(--shadow);
+            touch-action: manipulation;
         }
         .expand-btn:hover { background: #3a3a46; }
         .expand-btn:disabled, .buy-sim-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -458,15 +648,16 @@
             background: #1e2a38;
             border: 1px solid #2f4a62;
             color: #9fd0e8;
-            padding: 10px 18px;
+            padding: 9px 16px;
             border-radius: 6px;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 12.5px;
             cursor: pointer;
-            transition: all 0.18s;
-            margin-top: 12px;
+            transition: background 0.18s;
+            margin-top: 10px;
             width: 100%;
             box-shadow: var(--shadow);
+            touch-action: manipulation;
         }
         .rewarded-btn:hover { background: #263647; }
         .rewarded-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -483,7 +674,7 @@
             font-weight: 600;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
             z-index: 1000;
-            transition: all 0.3s;
+            transition: opacity 0.25s, transform 0.25s;
             opacity: 0;
             pointer-events: none;
             font-size: 14px;
@@ -496,7 +687,7 @@
             .left-column, .right-column { min-width: 100%; }
             .number-display { font-size: 30px; }
             .generate-btn { font-size: 20px; padding: 16px 36px; }
-            .game-container { padding: 18px; }
+            .game-container { padding: 16px; }
         }
     </style>
 </head>
@@ -513,6 +704,9 @@
             <span>📱 Всего: <b id="totalNumbers">0</b></span>
             <span>🏆 Легендарных: <b id="legendaryCount">0</b></span>
             <span>💎 Эпических: <b id="epicCount">0</b></span>
+            <span>👻 Несуществующих: <b id="ghostCount">0</b></span>
+            <span>🔥 Мифических: <b id="mythicCount">0</b></span>
+            <span>🌌 Космических: <b id="cosmicCount">0</b></span>
             <span>📡 SIM: <b id="simCount">0</b></span>
             <span class="record-badge" id="recordBadge" title="Максимальная цена номера">🏅 Рекорд: <b id="recordValue">—</b></span>
         </div>
@@ -520,9 +714,18 @@
 
     <div class="main-panel">
         <div class="left-column">
+            <div class="daily-reward-banner" id="dailyRewardBanner" style="display:none;">
+                <span class="daily-reward-text" id="dailyRewardText">🎁 Ежедневная награда доступна!</span>
+                <button class="daily-reward-btn" id="dailyRewardBtn">Забрать</button>
+            </div>
+
             <div class="generator-area">
                 <div class="number-display" id="numberDisplay">Нажми кнопку</div>
                 <div class="rarity-badge" id="rarityBadge">—</div>
+                <div class="region-select-row">
+                    <label for="regionSelect">Регион:</label>
+                    <select id="regionSelect" class="region-select"></select>
+                </div>
                 <button class="generate-btn" id="generateBtn">Сгенерировать</button>
             </div>
 
@@ -576,6 +779,36 @@
                 <button class="buy-sim-btn" id="buySimBtn">Купить SIM-карту — 500000💰</button>
                 <button class="rewarded-btn" id="rewardedBtn">📺 Посмотреть рекламу (+1000💰)</button>
             </div>
+
+            <div class="section upgrades-area">
+                <div class="section-header">
+                    <h2>⚡ Улучшения</h2>
+                </div>
+                <div class="tasks-grid" id="upgradesGrid"></div>
+            </div>
+
+            <div class="section tasks-area">
+                <div class="section-header">
+                    <h2>📋 Ежедневные задания</h2>
+                    <div class="capacity-info" id="tasksResetInfo">—</div>
+                </div>
+                <div class="tasks-grid" id="tasksGrid"></div>
+            </div>
+
+            <div class="section achievements-area">
+                <div class="section-header">
+                    <h2>🏆 Достижения</h2>
+                    <div class="capacity-info"><span id="achievementsDone">0</span> / <span id="achievementsTotal">0</span></div>
+                </div>
+                <div class="achievements-grid" id="achievementsGrid"></div>
+            </div>
+
+            <div class="section leaderboard-area">
+                <div class="section-header">
+                    <h2>🏅 Таблица рекордов</h2>
+                </div>
+                <div class="leaderboard-grid" id="leaderboardGrid"></div>
+            </div>
         </div>
     </div>
 </div>
@@ -612,15 +845,18 @@
     (function() {
         // ============ КОНФИГ ============
         const REGIONS = [
-            { code: '777', name: 'Москва', multiplier: 2.0 },
-            { code: '812', name: 'Санкт-Петербург', multiplier: 1.8 },
-            { code: '495', name: 'Москва обл.', multiplier: 1.6 },
-            { code: '903', name: 'Поволжье', multiplier: 1.3 },
-            { code: '343', name: 'Урал', multiplier: 1.2 },
-            { code: '383', name: 'Сибирь', multiplier: 1.1 },
-            { code: '423', name: 'Дальний Восток', multiplier: 1.0 },
-            { code: '800', name: 'Вся Россия', multiplier: 0.9 },
-            { code: '900', name: 'Универсальный', multiplier: 0.8 }
+            { code: '777', name: 'Москва', multiplier: 2.0, unlockAt: 0 },
+            { code: '812', name: 'Санкт-Петербург', multiplier: 1.8, unlockAt: 10 },
+            { code: '495', name: 'Москва обл.', multiplier: 1.6, unlockAt: 25 },
+            { code: '903', name: 'Поволжье', multiplier: 1.3, unlockAt: 50 },
+            { code: '343', name: 'Урал', multiplier: 1.2, unlockAt: 80 },
+            { code: '383', name: 'Сибирь', multiplier: 1.1, unlockAt: 120 },
+            { code: '423', name: 'Дальний Восток', multiplier: 1.0, unlockAt: 170 },
+            { code: '800', name: 'Вся Россия', multiplier: 0.9, unlockAt: 230 },
+            { code: '900', name: 'Универсальный', multiplier: 0.8, unlockAt: 300 },
+            { code: '999', name: 'Золотой', multiplier: 2.5, unlockAt: 400 },
+            { code: '000', name: 'Нулевой', multiplier: 3.0, unlockAt: 600 },
+            { code: '111', name: 'Единичный', multiplier: 2.2, unlockAt: 800 }
         ];
 
         const RARITIES = [
@@ -628,7 +864,10 @@
             { name: 'Необычный', key: 'uncommon', weight: 28, basePriceMin: 20, basePriceMax: 60 },
             { name: 'Редкий', key: 'rare', weight: 10, basePriceMin: 60, basePriceMax: 200 },
             { name: 'Эпический', key: 'epic', weight: 1.95, basePriceMin: 700, basePriceMax: 999 },
-            { name: 'Легендарный', key: 'legendary', weight: 0.05, basePriceMin: 1000, basePriceMax: Infinity }
+            { name: 'Легендарный', key: 'legendary', weight: 0.05, basePriceMin: 1000, basePriceMax: Infinity },
+            { name: 'Несуществующий', key: 'ghost', weight: 0.004, basePriceMin: 1500, basePriceMax: 3000 },
+            { name: 'Мифический', key: 'mythic', weight: 0.02, basePriceMin: 2000, basePriceMax: 4999 },
+            { name: 'Космический', key: 'cosmic', weight: 0.005, basePriceMin: 5000, basePriceMax: 15000 }
         ];
 
         const TOTAL_WEIGHT = RARITIES.reduce((s, r) => s + r.weight, 0);
@@ -637,6 +876,52 @@
         const SAFE_CAPACITY = 20;
         const SIM_COST = 500000;
         const REWARD_AMOUNT = 1000;
+
+        // ============ УЛУЧШЕНИЯ ============
+        const UPGRADES = [
+            { id: 'luck', title: 'Удача', desc: 'Повышает шанс редких номеров', baseCost: 1000, effect: 0.1, maxLevel: 10 },
+            { id: 'price', title: 'Наценка', desc: 'Увеличивает цену продажи номеров', baseCost: 1500, effect: 0.05, maxLevel: 10 },
+            { id: 'click', title: 'Мультиклик', desc: 'Шанс сгенерировать 2 номера за клик', baseCost: 2000, effect: 0.05, maxLevel: 5 },
+            { id: 'safe', title: 'Сейф+', desc: 'Увеличивает вместимость сейфа на 5', baseCost: 3000, effect: 5, maxLevel: 10 }
+        ];
+
+        // ============ ДОСТИЖЕНИЯ ============
+        const ACHIEVEMENTS = [
+            { id: 'gen_10', title: 'Новичок', desc: 'Сгенерировать 10 номеров', target: 10, reward: 100, type: 'generated' },
+            { id: 'gen_100', title: 'Опытный', desc: 'Сгенерировать 100 номеров', target: 100, reward: 500, type: 'generated' },
+            { id: 'gen_500', title: 'Мастер', desc: 'Сгенерировать 500 номеров', target: 500, reward: 2000, type: 'generated' },
+            { id: 'gen_1000', title: 'Гуру', desc: 'Сгенерировать 1000 номеров', target: 1000, reward: 5000, type: 'generated' },
+            { id: 'rare_10', title: 'Редкий улов', desc: 'Собрать 10 редких номеров', target: 10, reward: 200, type: 'rare' },
+            { id: 'epic_1', title: 'Эпический', desc: 'Получить эпический номер', target: 1, reward: 300, type: 'epic' },
+            { id: 'epic_10', title: 'Коллекционер эпиков', desc: 'Получить 10 эпических номеров', target: 10, reward: 1500, type: 'epic' },
+            { id: 'legend_1', title: 'Легенда', desc: 'Получить легендарный номер', target: 1, reward: 1000, type: 'legendary' },
+            { id: 'legend_5', title: 'Охотник за легендами', desc: 'Получить 5 легендарных номеров', target: 5, reward: 5000, type: 'legendary' },
+            { id: 'ghost_1', title: 'Несуществующий', desc: 'Получить несуществующий номер', target: 1, reward: 2000, type: 'ghost' },
+            { id: 'mythic_1', title: 'Миф', desc: 'Получить мифический номер', target: 1, reward: 3000, type: 'mythic' },
+            { id: 'cosmic_1', title: 'Космос', desc: 'Получить космический номер', target: 1, reward: 10000, type: 'cosmic' },
+            { id: 'rich_1000', title: 'Богач', desc: 'Накопить 1000💰', target: 1000, reward: 200, type: 'currency' },
+            { id: 'rich_10000', title: 'Миллионер', desc: 'Накопить 10000💰', target: 10000, reward: 1000, type: 'currency' },
+            { id: 'rich_100000', title: 'Магнат', desc: 'Накопить 100000💰', target: 100000, reward: 10000, type: 'currency' },
+            { id: 'sim_1', title: 'Связист', desc: 'Записать номер на SIM-карту', target: 1, reward: 500, type: 'sim' },
+            { id: 'sim_5', title: 'Оператор', desc: 'Записать 5 номеров на SIM-карты', target: 5, reward: 2500, type: 'sim' },
+            { id: 'sell_50', title: 'Торговец', desc: 'Продать 50 номеров', target: 50, reward: 1000, type: 'sold' }
+        ];
+
+        // ============ ЕЖЕДНЕВНЫЕ ЗАДАНИЯ ============
+        const DAILY_TEMPLATES = [
+            { id: 'daily_gen_5', title: 'Разминка', desc: 'Сгенерировать 5 номеров', target: 5, reward: 50, type: 'generated' },
+            { id: 'daily_gen_10', title: 'В ритме', desc: 'Сгенерировать 10 номеров', target: 10, reward: 120, type: 'generated' },
+            { id: 'daily_gen_20', title: 'Марафон', desc: 'Сгенерировать 20 номеров', target: 20, reward: 300, type: 'generated' },
+            { id: 'daily_gen_30', title: 'Спринт', desc: 'Сгенерировать 30 номеров', target: 30, reward: 500, type: 'generated' },
+            { id: 'daily_rare_3', title: 'Редкая удача', desc: 'Получить 3 редких номера', target: 3, reward: 100, type: 'rare' },
+            { id: 'daily_epic_1', title: 'Эпический день', desc: 'Получить эпический номер', target: 1, reward: 250, type: 'epic' },
+            { id: 'daily_epic_3', title: 'Эпическая серия', desc: 'Получить 3 эпических номера', target: 3, reward: 700, type: 'epic' },
+            { id: 'daily_sell_5', title: 'Торговец', desc: 'Продать 5 номеров', target: 5, reward: 80, type: 'sold' },
+            { id: 'daily_sell_15', title: 'Оптовик', desc: 'Продать 15 номеров', target: 15, reward: 250, type: 'sold' },
+            { id: 'daily_safe_2', title: 'Хранитель', desc: 'Переместить 2 номера в сейф', target: 2, reward: 60, type: 'safed' },
+            { id: 'daily_sim_1', title: 'SIM-мастер', desc: 'Записать номер на SIM-карту', target: 1, reward: 400, type: 'sim' },
+            { id: 'daily_legend_1', title: 'Легендарный день', desc: 'Получить легендарный номер', target: 1, reward: 1500, type: 'legendary' }
+        ];
 
         // ============ СОСТОЯНИЕ ============
         let state = {
@@ -648,7 +933,25 @@
             expandCount: 0,
             nextId: 1,
             recordPrice: 0,
-            recordNumberId: null
+            recordNumberId: null,
+            totalGenerated: 0,
+            totalSold: 0,
+            totalSafed: 0,
+            totalRare: 0,
+            totalEpic: 0,
+            totalLegendary: 0,
+            totalGhost: 0,
+            totalMythic: 0,
+            totalCosmic: 0,
+            totalSim: 0,
+            selectedRegion: '777',
+            achievements: {},
+            dailyDate: null,
+            dailyTasks: [],
+            dailyRewardDate: null,
+            dailyStreak: 0,
+            upgrades: {},
+            leaderboard: [] // топ-10 номеров за всё время
         };
 
         // ============ DOM ============
@@ -656,12 +959,16 @@
         const totalNumbers = document.getElementById('totalNumbers');
         const legendaryCount = document.getElementById('legendaryCount');
         const epicCount = document.getElementById('epicCount');
+        const ghostCount = document.getElementById('ghostCount');
+        const mythicCount = document.getElementById('mythicCount');
+        const cosmicCount = document.getElementById('cosmicCount');
         const simCount = document.getElementById('simCount');
         const simCount2 = document.getElementById('simCount2');
         const recordValue = document.getElementById('recordValue');
         const numberDisplay = document.getElementById('numberDisplay');
         const rarityBadge = document.getElementById('rarityBadge');
         const generateBtn = document.getElementById('generateBtn');
+        const regionSelect = document.getElementById('regionSelect');
         const collectionGrid = document.getElementById('collectionGrid');
         const collectionCount = document.getElementById('collectionCount');
         const collectionCapacity = document.getElementById('collectionCapacity');
@@ -676,54 +983,98 @@
         const quickSellMaxPrice = document.getElementById('quickSellMaxPrice');
         const quickSellBtn = document.getElementById('quickSellBtn');
         const quickSellInfo = document.getElementById('quickSellInfo');
+        const tasksGrid = document.getElementById('tasksGrid');
+        const tasksResetInfo = document.getElementById('tasksResetInfo');
+        const achievementsGrid = document.getElementById('achievementsGrid');
+        const achievementsDone = document.getElementById('achievementsDone');
+        const achievementsTotal = document.getElementById('achievementsTotal');
+        const upgradesGrid = document.getElementById('upgradesGrid');
+        const leaderboardGrid = document.getElementById('leaderboardGrid');
+        const dailyRewardBanner = document.getElementById('dailyRewardBanner');
+        const dailyRewardText = document.getElementById('dailyRewardText');
+        const dailyRewardBtn = document.getElementById('dailyRewardBtn');
 
         // ============ ВСПОМОГАТЕЛЬНЫЕ ============
         function getRarityByKey(key) { return RARITIES.find(r => r.key === key); }
+        function getRegionByCode(code) { return REGIONS.find(r => r.code === code) || REGIONS[0]; }
+        function getUnlockedRegions() { return REGIONS.filter(r => state.totalGenerated >= r.unlockAt); }
+        function getUpgradeLevel(id) { return state.upgrades[id] || 0; }
+        function getUpgradeCost(up) { return up.baseCost * Math.pow(2, getUpgradeLevel(up.id)); }
 
         function pickRarity() {
+            let luck = getUpgradeLevel('luck') * 0.1;
+            // Удача сдвигает шансы в сторону редких
             let roll = Math.random() * TOTAL_WEIGHT;
             for (const r of RARITIES) {
-                if (roll < r.weight) return r;
-                roll -= r.weight;
+                let w = r.weight;
+                if (r.key !== 'common' && r.key !== 'uncommon') w *= (1 + luck);
+                if (roll < w) return r;
+                roll -= w;
             }
             return RARITIES[0];
         }
 
+        function todayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        }
+
         function generateDigitsWithBeauty() {
-            let digits = ['8'];
+            const regionCode = state.selectedRegion || '777';
+            let digits = ['8', regionCode[0], regionCode[1], regionCode[2]];
             const beautyRoll = Math.random();
             if (beautyRoll < 0.35) {
-                for (let i = 1; i < 10; i++) digits.push(Math.floor(Math.random() * 10));
+                for (let i = 0; i < 6; i++) digits.push(Math.floor(Math.random() * 10));
             } else if (beautyRoll < 0.65) {
                 const repeatDigit = Math.floor(Math.random() * 10);
-                const repeatCount = 2 + Math.floor(Math.random() * 2);
                 const positions = new Set();
-                while (positions.size < repeatCount) positions.add(1 + Math.floor(Math.random() * 9));
-                for (let i = 1; i < 10; i++) {
+                const count = 2 + Math.floor(Math.random() * 2);
+                while (positions.size < count) positions.add(Math.floor(Math.random() * 6));
+                for (let i = 0; i < 6; i++) {
                     if (positions.has(i)) digits.push(repeatDigit);
                     else digits.push(Math.floor(Math.random() * 10));
                 }
             } else if (beautyRoll < 0.85) {
                 const patternDigit = Math.floor(Math.random() * 10);
-                for (let i = 1; i < 10; i++) {
+                for (let i = 0; i < 6; i++) {
                     if (Math.random() < 0.4) digits.push(patternDigit);
                     else digits.push(Math.floor(Math.random() * 10));
                 }
             } else {
                 const seqType = Math.floor(Math.random() * 3);
                 if (seqType === 0) {
-                    const start = Math.floor(Math.random() * 7);
-                    for (let i = 1; i < 10; i++) digits.push((start + i) % 10);
+                    const start = Math.floor(Math.random() * 5);
+                    for (let i = 0; i < 6; i++) digits.push((start + i) % 10);
                 } else if (seqType === 1) {
                     const d = Math.floor(Math.random() * 10);
-                    for (let i = 1; i < 10; i++) digits.push(d);
+                    for (let i = 0; i < 6; i++) digits.push(d);
                 } else {
                     const half = [];
-                    for (let i = 0; i < 4; i++) half.push(Math.floor(Math.random() * 10));
-                    digits.push(...half, Math.floor(Math.random() * 10), ...half.slice().reverse());
+                    for (let i = 0; i < 3; i++) half.push(Math.floor(Math.random() * 10));
+                    digits.push(...half, ...half.slice().reverse());
                 }
             }
             return digits.join('');
+        }
+
+        function generateGhostNumber() {
+            const variants = [
+                '8000000000','8000000001','8000000007','8000000008','8000000009',
+                '8000000077','8000000888','8000001000','8000000002','8000000003'
+            ];
+            return variants[Math.floor(Math.random() * variants.length)];
+        }
+
+        function generateMythicNumber() {
+            // Мифический: много одинаковых цифр, например 8 (999) 999-99-99 или 8 (777) 777-77-77
+            const d = Math.floor(Math.random() * 10);
+            return `8${d}${d}${d}${d}${d}${d}${d}${d}${d}${d}`;
+        }
+
+        function generateCosmicNumber() {
+            // Космический: последовательность 1234567890 или 0987654321 с префиксом 8
+            const seq = Math.random() < 0.5 ? '123456789' : '987654321';
+            return '8' + seq;
         }
 
         function formatNumber(digits) {
@@ -733,12 +1084,26 @@
             return digits;
         }
 
-        // ============ РАСЧЁТ ЦЕНЫ + ОПИСАНИЕ ============
         function calculatePrice(rarityKey, digits) {
             const rarity = getRarityByKey(rarityKey);
-            const regionPart = digits.slice(0, 3);
+            const priceUpgrade = 1 + getUpgradeLevel('price') * 0.05;
+
+            if (rarityKey === 'ghost') {
+                const price = Math.round((1500 + Math.floor(Math.random() * 1501)) * priceUpgrade);
+                return { price, reason: `несуществующий • редкость 0.004% • наценка ×${priceUpgrade.toFixed(2)}`, region: null, beautyFactor: 1, repeats: [], maxStreak: 1, seqBonus: 0 };
+            }
+            if (rarityKey === 'mythic') {
+                const price = Math.round((2000 + Math.floor(Math.random() * 3000)) * priceUpgrade);
+                return { price, reason: `мифический • все цифры одинаковые • наценка ×${priceUpgrade.toFixed(2)}`, region: null, beautyFactor: 1, repeats: [], maxStreak: 10, seqBonus: 0 };
+            }
+            if (rarityKey === 'cosmic') {
+                const price = Math.round((5000 + Math.floor(Math.random() * 10000)) * priceUpgrade);
+                return { price, reason: `космический • последовательность 1-9 • наценка ×${priceUpgrade.toFixed(2)}`, region: null, beautyFactor: 1, repeats: [], maxStreak: 1, seqBonus: 9 };
+            }
+
+            const regionPart = digits.slice(1, 4);
             let region = REGIONS.find(r => r.code === regionPart);
-            if (!region) region = REGIONS[Math.floor(Math.random() * REGIONS.length)];
+            if (!region) region = getRegionByCode(state.selectedRegion);
 
             const counts = {};
             for (const ch of digits) counts[ch] = (counts[ch] || 0) + 1;
@@ -750,11 +1115,7 @@
                     repeats.push(`${k}×${counts[k]}`);
                 }
             }
-            repeats.sort((a, b) => {
-                const ca = parseInt(a.split('×')[1]);
-                const cb = parseInt(b.split('×')[1]);
-                return cb - ca;
-            });
+            repeats.sort((a, b) => parseInt(b.split('×')[1]) - parseInt(a.split('×')[1]));
 
             let maxStreak = 1, curStreak = 1;
             let streakDigit = digits[0];
@@ -765,8 +1126,7 @@
                 } else curStreak = 1;
             }
 
-            let seqBonus = 0;
-            let seqDesc = '';
+            let seqBonus = 0, seqDesc = '';
             for (let i = 1; i < digits.length - 1; i++) {
                 const d1 = +digits[i-1], d2 = +digits[i], d3 = +digits[i+1];
                 if ((d2 === d1 + 1 && d3 === d2 + 1) || (d2 === d1 - 1 && d3 === d2 - 1)) {
@@ -776,12 +1136,10 @@
             }
 
             const beautyFactor = 1 + repeatScore * 0.15 + (maxStreak - 1) * 0.25 + seqBonus * 0.2;
-
-            let basePrice;
-            let reasonParts = [];
+            let basePrice, reasonParts = [];
 
             if (rarity.key === 'legendary') {
-                basePrice = 1000 * region.multiplier * beautyFactor;
+                basePrice = 1000 * region.multiplier * beautyFactor * priceUpgrade;
                 basePrice = Math.round(basePrice / 50) * 50;
                 basePrice = Math.max(1000, basePrice);
                 reasonParts.push(`редкость ×${region.multiplier.toFixed(1)}`);
@@ -789,20 +1147,21 @@
                 if (maxStreak > 1) reasonParts.push(`серия ${streakDigit}×${maxStreak}`);
                 if (seqBonus > 0) reasonParts.push(`последовательность ${seqDesc}`);
                 reasonParts.push(`красота ×${beautyFactor.toFixed(2)}`);
+                reasonParts.push(`наценка ×${priceUpgrade.toFixed(2)}`);
             } else {
                 const raw = rarity.basePriceMin + (rarity.basePriceMax - rarity.basePriceMin) *
                     Math.min(1, (region.multiplier * beautyFactor - 0.8) / 2.5);
-                basePrice = Math.round(raw / 5) * 5;
+                basePrice = Math.round(raw / 5) * 5 * priceUpgrade;
                 basePrice = Math.max(rarity.basePriceMin, Math.min(rarity.basePriceMax, basePrice));
                 reasonParts.push(`регион ×${region.multiplier.toFixed(1)}`);
                 if (repeats.length) reasonParts.push(`повторы: ${repeats.slice(0,3).join(', ')}`);
                 if (maxStreak > 1) reasonParts.push(`серия ${streakDigit}×${maxStreak}`);
                 if (seqBonus > 0) reasonParts.push(`последовательность ${seqDesc}`);
                 reasonParts.push(`красота ×${beautyFactor.toFixed(2)}`);
+                reasonParts.push(`наценка ×${priceUpgrade.toFixed(2)}`);
             }
 
-            const reasonText = reasonParts.join(' • ');
-            return { price: basePrice, reason: reasonText, region, beautyFactor, repeats, maxStreak, seqBonus };
+            return { price: basePrice, reason: reasonParts.join(' • '), region, beautyFactor, repeats, maxStreak, seqBonus };
         }
 
         function showToast(msg) {
@@ -812,16 +1171,14 @@
             window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
         }
 
-        // ============ СОХРАНЕНИЕ (GamePush + fallback) ============
+        // ============ СОХРАНЕНИЕ ============
         async function saveState() {
             const gp = window.__gp;
             if (gp && gp.player) {
                 try {
                     await gp.player.set({ phoneGenState: state });
                     await gp.player.sync();
-                } catch (e) {
-                    console.warn('Ошибка сохранения в облако GamePush:', e);
-                }
+                } catch (e) { console.warn('Ошибка сохранения в облако GamePush:', e); }
             }
             try { localStorage.setItem('phoneGenState', JSON.stringify(state)); } catch (e) {}
         }
@@ -833,17 +1190,19 @@
                     const saved = await gp.player.get('phoneGenState');
                     if (saved && typeof saved === 'object') {
                         state = { ...state, ...saved };
+                        ensureDailyTasks();
                         return;
                     }
-                } catch (e) {
-                    console.warn('Ошибка загрузки из облака GamePush:', e);
-                }
+                } catch (e) { console.warn('Ошибка загрузки из облака GamePush:', e); }
             }
             try {
                 const saved = localStorage.getItem('phoneGenState');
                 if (saved) {
                     const parsed = JSON.parse(saved);
-                    if (parsed && typeof parsed === 'object') state = { ...state, ...parsed };
+                    if (parsed && typeof parsed === 'object') {
+                        state = { ...state, ...parsed };
+                        ensureDailyTasks();
+                    }
                 }
             } catch (e) {}
         }
@@ -852,15 +1211,14 @@
         window.__loadStateFromCloud = loadStateFromCloud;
         window.__renderAll = renderAll;
 
-        // ============ АНИМАЦИЯ ЦИФР ============
+        // ============ АНИМАЦИЯ ============
         let isAnimating = false;
 
         function displayNumberAnimated(digits, rarityKey) {
             return new Promise((resolve) => {
                 numberDisplay.innerHTML = '';
-                const isEpic = rarityKey === 'epic';
-                const isLegendary = rarityKey === 'legendary';
-                if (!isEpic && !isLegendary) {
+                const slow = rarityKey === 'epic' || rarityKey === 'legendary' || rarityKey === 'ghost' || rarityKey === 'mythic' || rarityKey === 'cosmic';
+                if (!slow) {
                     numberDisplay.textContent = formatNumber(digits);
                     resolve();
                     return;
@@ -882,7 +1240,12 @@
                         digitSpans.push({ el: span, isDigit: true });
                     }
                 });
-                const delay = isLegendary ? 1000 : 170;
+                let delay = 170;
+                if (rarityKey === 'legendary') delay = 1000;
+                else if (rarityKey === 'ghost') delay = 800;
+                else if (rarityKey === 'mythic') delay = 600;
+                else if (rarityKey === 'cosmic') delay = 400;
+
                 let digitIndex = 0;
                 function showNext() {
                     while (digitIndex < digitSpans.length) {
@@ -910,6 +1273,120 @@
             });
         }
 
+        // ============ ЕЖЕДНЕВНЫЕ ЗАДАНИЯ ============
+        function ensureDailyTasks() {
+            const today = todayStr();
+            if (state.dailyDate !== today) {
+                state.dailyDate = today;
+                const pool = [...DAILY_TEMPLATES];
+                const chosen = [];
+                while (chosen.length < 4 && pool.length) {
+                    const idx = Math.floor(Math.random() * pool.length);
+                    chosen.push({ ...pool[idx], progress: 0, claimed: false });
+                    pool.splice(idx, 1);
+                }
+                state.dailyTasks = chosen;
+            }
+        }
+
+        function updateDailyProgress(type, amount = 1) {
+            if (!state.dailyTasks) return;
+            state.dailyTasks.forEach(t => {
+                if (t.claimed) return;
+                if (t.type === type) {
+                    t.progress = Math.min(t.target, (t.progress || 0) + amount);
+                }
+            });
+        }
+
+        async function claimDailyTask(taskId) {
+            const task = state.dailyTasks.find(t => t.id === taskId);
+            if (!task || task.claimed || task.progress < task.target) return;
+            task.claimed = true;
+            state.currency += task.reward;
+            showToast(`📋 Задание выполнено: +${task.reward}💰`);
+            await saveState();
+            renderAll();
+        }
+
+        // ============ ЕЖЕДНЕВНАЯ НАГРАДА ============
+        function ensureDailyReward() {
+            const today = todayStr();
+            const yesterday = (() => {
+                const d = new Date();
+                d.setDate(d.getDate() - 1);
+                return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+            })();
+            if (state.dailyRewardDate !== today) {
+                if (state.dailyRewardDate === yesterday) state.dailyStreak = (state.dailyStreak || 0) + 1;
+                else state.dailyStreak = 1;
+            }
+        }
+
+        function canClaimDailyReward() {
+            return state.dailyRewardDate !== todayStr();
+        }
+
+        async function claimDailyReward() {
+            if (!canClaimDailyReward()) return;
+            const reward = 100 * Math.min(7, state.dailyStreak || 1);
+            state.currency += reward;
+            state.dailyRewardDate = todayStr();
+            showToast(`🎁 Ежедневная награда: +${reward}💰 (серия ${state.dailyStreak})`);
+            await saveState();
+            renderAll();
+        }
+
+        // ============ ДОСТИЖЕНИЯ ============
+        function getAchievementProgress(ach) {
+            switch (ach.type) {
+                case 'generated': return state.totalGenerated;
+                case 'rare': return state.totalRare;
+                case 'epic': return state.totalEpic;
+                case 'legendary': return state.totalLegendary;
+                case 'ghost': return state.totalGhost;
+                case 'mythic': return state.totalMythic || 0;
+                case 'cosmic': return state.totalCosmic || 0;
+                case 'currency': return state.currency;
+                case 'sim': return state.totalSim;
+                case 'sold': return state.totalSold;
+                case 'safed': return state.totalSafed;
+                default: return 0;
+            }
+        }
+
+        async function claimAchievement(achId) {
+            const ach = ACHIEVEMENTS.find(a => a.id === achId);
+            if (!ach) return;
+            if (getAchievementProgress(ach) < ach.target) return;
+            if (state.achievements[achId] && state.achievements[achId].claimed) return;
+            state.achievements[achId] = { claimed: true };
+            state.currency += ach.reward;
+            showToast(`🏆 Достижение: ${ach.title} (+${ach.reward}💰)`);
+            await saveState();
+            renderAll();
+        }
+
+        // ============ УЛУЧШЕНИЯ ============
+        async function buyUpgrade(id) {
+            const up = UPGRADES.find(u => u.id === id);
+            if (!up) return;
+            const level = getUpgradeLevel(id);
+            if (level >= up.maxLevel) return;
+            const cost = getUpgradeCost(up);
+            if (state.currency < cost) { showToast(`Недостаточно средств! Нужно ${cost}💰`); return; }
+            state.currency -= cost;
+            state.upgrades[id] = level + 1;
+            if (id === 'safe') {
+                // Увеличиваем вместимость сейфа
+                // (храним в state.safeCapacityBonus)
+                state.safeCapacityBonus = (state.safeCapacityBonus || 0) + up.effect;
+            }
+            showToast(`⚡ Улучшение «${up.title}» до уровня ${level + 1}`);
+            await saveState();
+            renderAll();
+        }
+
         // ============ ГЕНЕРАЦИЯ ============
         async function generateNumber() {
             if (isAnimating) return;
@@ -918,15 +1395,27 @@
                 return;
             }
             isAnimating = true;
-            generateBtn.disabled = true;
 
-            const rarity = pickRarity();
-            const digits = generateDigitsWithBeauty();
-            const calc = calculatePrice(rarity.key, digits);
+            let rarity = pickRarity();
+            let digits, calc;
+
+            if (rarity.key === 'ghost') {
+                digits = generateGhostNumber();
+                calc = calculatePrice('ghost', digits);
+            } else if (rarity.key === 'mythic') {
+                digits = generateMythicNumber();
+                calc = calculatePrice('mythic', digits);
+            } else if (rarity.key === 'cosmic') {
+                digits = generateCosmicNumber();
+                calc = calculatePrice('cosmic', digits);
+            } else {
+                digits = generateDigitsWithBeauty();
+                calc = calculatePrice(rarity.key, digits);
+            }
 
             rarityBadge.textContent = rarity.name + ` — ${calc.price}💰`;
-            rarityBadge.style.color = 'var(--text-soft)';
-            rarityBadge.style.background = '#22222a';
+            rarityBadge.style.color = rarity.key === 'ghost' ? 'var(--ghost)' : (rarity.key === 'mythic' ? '#ff7a00' : (rarity.key === 'cosmic' ? '#00e0ff' : 'var(--text-soft)'));
+            rarityBadge.style.background = rarity.key === 'ghost' ? '#1a0505' : '#22222a';
 
             await displayNumberAnimated(digits, rarity.key);
 
@@ -938,25 +1427,42 @@
                 reason: calc.reason
             };
             state.collection.push(newNumber);
+            state.totalGenerated++;
 
-            // Проверка рекорда
+            if (rarity.key === 'rare') state.totalRare++;
+            if (rarity.key === 'epic') state.totalEpic++;
+            if (rarity.key === 'legendary') state.totalLegendary++;
+            if (rarity.key === 'ghost') state.totalGhost++;
+            if (rarity.key === 'mythic') state.totalMythic++;
+            if (rarity.key === 'cosmic') state.totalCosmic++;
+
+            updateDailyProgress('generated', 1);
+            if (rarity.key === 'rare') updateDailyProgress('rare', 1);
+            if (rarity.key === 'epic') updateDailyProgress('epic', 1);
+            if (rarity.key === 'legendary') updateDailyProgress('legendary', 1);
+
+            // Рекорд
             if (calc.price > (state.recordPrice || 0)) {
                 state.recordPrice = calc.price;
                 state.recordNumberId = newNumber.id;
                 showToast(`🏅 Новый рекорд: ${calc.price}💰!`);
             }
 
+            // Лидерборд
+            state.leaderboard.push({ digits, price: calc.price, rarityKey: rarity.key });
+            state.leaderboard.sort((a, b) => b.price - a.price);
+            state.leaderboard = state.leaderboard.slice(0, 10);
+
             await saveState();
             renderAll();
 
-            if (rarity.key === 'legendary' && calc.price <= (state.recordPrice || 0) && state.recordNumberId !== newNumber.id) {
-                showToast(`🎉 Легендарный номер за ${calc.price}💰!`);
-            } else if (rarity.key === 'epic') {
-                showToast(`✨ Эпический номер за ${calc.price}💰!`);
-            }
+            if (rarity.key === 'ghost') showToast(`👻 НЕСУЩЕСТВУЮЩИЙ НОМЕР за ${calc.price}💰!`);
+            else if (rarity.key === 'mythic') showToast(`🔥 МИФИЧЕСКИЙ НОМЕР за ${calc.price}💰!`);
+            else if (rarity.key === 'cosmic') showToast(`🌌 КОСМИЧЕСКИЙ НОМЕР за ${calc.price}💰!`);
+            else if (rarity.key === 'legendary' && state.recordNumberId !== newNumber.id) showToast(`🎉 Легендарный номер за ${calc.price}💰!`);
+            else if (rarity.key === 'epic') showToast(`✨ Эпический номер за ${calc.price}💰!`);
 
             isAnimating = false;
-            generateBtn.disabled = false;
         }
 
         // ============ ПРОДАЖА ============
@@ -966,30 +1472,30 @@
             const number = state.collection[idx];
             state.currency += number.price;
             state.collection.splice(idx, 1);
-            // Если продали рекордный номер — рекорд остаётся в истории
+            state.totalSold++;
+            updateDailyProgress('sold', 1);
             await saveState();
             renderAll();
             showToast(`Продано за ${number.price}💰`);
         }
 
-        // ============ В СЕЙФ ============
         async function moveToSafe(id) {
-            if (state.safe.length >= SAFE_CAPACITY) { showToast('Сейф заполнен!'); return; }
+            const capacity = SAFE_CAPACITY + (state.safeCapacityBonus || 0);
+            if (state.safe.length >= capacity) { showToast('Сейф заполнен!'); return; }
             const idx = state.collection.findIndex(n => n.id === id);
             if (idx === -1) return;
             const number = state.collection[idx];
             state.collection.splice(idx, 1);
             state.safe.push(number);
+            state.totalSafed++;
+            updateDailyProgress('safed', 1);
             await saveState();
             renderAll();
             showToast('Номер перемещён в сейф');
         }
 
-        // ============ ИЗ СЕЙФА ============
         async function takeFromSafe(id) {
-            if (state.collection.length >= state.collectionCapacity) {
-                showToast('Коллекция заполнена! Расширьте место.'); return;
-            }
+            if (state.collection.length >= state.collectionCapacity) { showToast('Коллекция заполнена! Расширьте место.'); return; }
             const idx = state.safe.findIndex(n => n.id === id);
             if (idx === -1) return;
             const number = state.safe[idx];
@@ -1000,11 +1506,8 @@
             showToast('Номер возвращён в коллекцию');
         }
 
-        // ============ В SIM ============
         async function moveToSim(id) {
-            if (state.currency < SIM_COST) {
-                showToast(`Недостаточно средств для SIM-карты! Нужно ${SIM_COST}💰`); return;
-            }
+            if (state.currency < SIM_COST) { showToast(`Недостаточно средств для SIM-карты! Нужно ${SIM_COST}💰`); return; }
             const idx = state.collection.findIndex(n => n.id === id);
             if (idx === -1) return;
             state.currency -= SIM_COST;
@@ -1018,16 +1521,15 @@
                 price: number.price,
                 reason: number.reason
             });
+            state.totalSim++;
+            updateDailyProgress('sim', 1);
             await saveState();
             renderAll();
             showToast('📡 SIM-карта куплена! Номер записан.');
         }
 
-        // ============ ИЗ SIM ============
         async function takeFromSim(simId) {
-            if (state.collection.length >= state.collectionCapacity) {
-                showToast('Коллекция заполнена! Расширьте место.'); return;
-            }
+            if (state.collection.length >= state.collectionCapacity) { showToast('Коллекция заполнена! Расширьте место.'); return; }
             const idx = state.sims.findIndex(s => s.id === simId);
             if (idx === -1) return;
             const sim = state.sims[idx];
@@ -1041,7 +1543,6 @@
             showToast('Номер снят с SIM-карты и возвращён в коллекцию');
         }
 
-        // ============ БЫСТРАЯ ПРОДАЖА ============
         async function quickSell() {
             const maxPrice = parseInt(quickSellMaxPrice.value, 10);
             if (isNaN(maxPrice) || maxPrice < 0) { showToast('Введите корректную цену'); return; }
@@ -1051,6 +1552,8 @@
             toSell.forEach(n => total += n.price);
             state.collection = state.collection.filter(n => n.price > maxPrice);
             state.currency += total;
+            state.totalSold += toSell.length;
+            updateDailyProgress('sold', toSell.length);
             await saveState();
             renderAll();
             showToast(`Продано ${toSell.length} номеров на ${total}💰`);
@@ -1063,10 +1566,7 @@
             quickSellInfo.textContent = `Будет продано: ${toSell.length} номеров на сумму ${total}💰`;
         }
 
-        // ============ РАСШИРЕНИЕ ============
-        function getExpandCost() {
-            return COLLECTION_EXPAND_BASE_COST * Math.pow(2, state.expandCount);
-        }
+        function getExpandCost() { return COLLECTION_EXPAND_BASE_COST * Math.pow(2, state.expandCount); }
 
         async function expandCollection() {
             const cost = getExpandCost();
@@ -1079,13 +1579,9 @@
             showToast(`Коллекция расширена до ${state.collectionCapacity} мест!`);
         }
 
-        // ============ РЕКЛАМА (Rewarded через GamePush) ============
         async function watchRewardedAd() {
             const gp = window.__gp;
-            if (!gp || !gp.ads) {
-                showToast('Реклама доступна только на платформе');
-                return;
-            }
+            if (!gp || !gp.ads) { showToast('Реклама доступна только на платформе'); return; }
             try {
                 rewardedBtn.disabled = true;
                 const result = await gp.ads.showRewarded();
@@ -1112,95 +1608,24 @@
             const allNumbers = [...state.collection, ...state.safe, ...state.sims];
             legendaryCount.textContent = allNumbers.filter(n => n.rarityKey === 'legendary').length;
             epicCount.textContent = allNumbers.filter(n => n.rarityKey === 'epic').length;
+            ghostCount.textContent = allNumbers.filter(n => n.rarityKey === 'ghost').length;
+            mythicCount.textContent = allNumbers.filter(n => n.rarityKey === 'mythic').length;
+            cosmicCount.textContent = allNumbers.filter(n => n.rarityKey === 'cosmic').length;
             simCount.textContent = state.sims.length;
             simCount2.textContent = state.sims.length;
             collectionCount.textContent = state.collection.length;
             collectionCapacity.textContent = state.collectionCapacity;
-
-            // Рекорд
             recordValue.textContent = state.recordPrice > 0 ? state.recordPrice + '💰' : '—';
 
-            // Коллекция
-            if (state.collection.length === 0) {
-                collectionGrid.innerHTML = '<div class="empty-message">Коллекция пуста. Нажмите «Сгенерировать»!</div>';
-            } else {
-                collectionGrid.innerHTML = '';
-                const sorted = [...state.collection].sort((a, b) => b.price - a.price);
-                sorted.forEach(num => {
-                    const card = document.createElement('div');
-                    const isRecord = num.id === state.recordNumberId;
-                    card.className = `card ${num.rarityKey}${isRecord ? ' record' : ''}`;
-                    const regionPart = num.digits.slice(0, 3);
-                    const region = REGIONS.find(r => r.code === regionPart);
-                    const reason = num.reason || calculatePrice(num.rarityKey, num.digits).reason;
-                    card.innerHTML = `
-                        ${isRecord ? '<div class="record-star" title="Рекорд">★</div>' : ''}
-                        <div class="card-number">${formatNumber(num.digits)}</div>
-                        <div class="card-region">${region ? region.name : 'Регион ' + regionPart}</div>
-                        <div class="card-price" title="${reason}">${num.price} 💰</div>
-                        <div class="card-price-reason">${reason}</div>
-                        <div class="card-actions">
-                            <button class="card-btn sell" data-id="${num.id}">Продать</button>
-                            <button class="card-btn safe" data-id="${num.id}">В сейф</button>
-                            <button class="card-btn sim" data-id="${num.id}">На SIM</button>
-                        </div>
-                    `;
-                    card.querySelector('.sell').addEventListener('click', (e) => { e.stopPropagation(); sellNumber(num.id); });
-                    card.querySelector('.safe').addEventListener('click', (e) => { e.stopPropagation(); moveToSafe(num.id); });
-                    card.querySelector('.sim').addEventListener('click', (e) => { e.stopPropagation(); moveToSim(num.id); });
-                    collectionGrid.appendChild(card);
-                });
-            }
-
-            // Сейф
-            safeCount.textContent = state.safe.length;
-            safeCapacity.textContent = SAFE_CAPACITY;
-            if (state.safe.length === 0) {
-                safeGrid.innerHTML = '<div class="empty-safe">Сейф пуст. Переместите номера из коллекции.</div>';
-            } else {
-                safeGrid.innerHTML = '';
-                const sortedSafe = [...state.safe].sort((a, b) => b.price - a.price);
-                sortedSafe.forEach(num => {
-                    const card = document.createElement('div');
-                    const isRecord = num.id === state.recordNumberId;
-                    card.className = `safe-card${isRecord ? ' record' : ''}`;
-                    const reason = num.reason || calculatePrice(num.rarityKey, num.digits).reason;
-                    card.innerHTML = `
-                        ${isRecord ? '<div class="record-star" title="Рекорд">★</div>' : ''}
-                        <div class="card-number">${formatNumber(num.digits)}</div>
-                        <div class="card-price" title="${reason}">${num.price} 💰</div>
-                        <div class="card-actions">
-                            <button class="card-btn take" data-id="${num.id}">Достать</button>
-                        </div>
-                    `;
-                    card.querySelector('.take').addEventListener('click', (e) => { e.stopPropagation(); takeFromSafe(num.id); });
-                    safeGrid.appendChild(card);
-                });
-            }
-
-            // SIM
-            if (state.sims.length === 0) {
-                simGrid.innerHTML = '<div class="empty-sim">SIM-карт нет. Запишите номер на SIM-карту из коллекции.</div>';
-            } else {
-                simGrid.innerHTML = '';
-                state.sims.forEach(sim => {
-                    const card = document.createElement('div');
-                    const isRecord = sim.id === state.recordNumberId;
-                    card.className = `sim-card${isRecord ? ' record' : ''}`;
-                    const reason = sim.reason || calculatePrice(sim.rarityKey, sim.digits).reason;
-                    card.innerHTML = `
-                        ${isRecord ? '<div class="record-star" title="Рекорд">★</div>' : ''}
-                        <div class="sim-badge">SIM</div>
-                        <div class="card-number">${formatNumber(sim.digits)}</div>
-                        <div class="card-price" title="${reason}">${sim.price} 💰</div>
-                        <div class="card-actions">
-                            <button class="card-btn take" data-id="${sim.id}">Снять</button>
-                        </div>
-                    `;
-                    card.querySelector('.take').addEventListener('click', (e) => { e.stopPropagation(); takeFromSim(sim.id); });
-                    simGrid.appendChild(card);
-                });
-            }
+            renderRegionSelect();
+            renderCollection();
+            renderSafe();
+            renderSims();
+            renderUpgrades();
+            renderTasks();
+            renderAchievements();
+            renderLeaderboard();
+            renderDailyReward();
 
             const expandCost = getExpandCost();
             expandBtn.disabled = state.currency < expandCost;
@@ -1212,6 +1637,237 @@
             updateQuickSellInfo();
         }
 
+        function renderRegionSelect() {
+            const unlocked = getUnlockedRegions();
+            const current = state.selectedRegion;
+            regionSelect.innerHTML = '';
+            unlocked.forEach(r => {
+                const opt = document.createElement('option');
+                opt.value = r.code;
+                opt.textContent = `${r.name} (×${r.multiplier.toFixed(1)})`;
+                if (r.code === current) opt.selected = true;
+                regionSelect.appendChild(opt);
+            });
+            if (!unlocked.find(r => r.code === current)) {
+                state.selectedRegion = unlocked[0].code;
+                regionSelect.value = unlocked[0].code;
+            }
+        }
+
+        function getCardClass(num) {
+            let cls = num.rarityKey;
+            if (num.rarityKey === 'ghost') cls = 'ghost';
+            if (num.rarityKey === 'mythic') cls = 'mythic';
+            if (num.rarityKey === 'cosmic') cls = 'cosmic';
+            return cls;
+        }
+
+        function renderCollection() {
+            if (state.collection.length === 0) {
+                collectionGrid.innerHTML = '<div class="empty-message">Коллекция пуста. Нажмите «Сгенерировать»!</div>';
+                return;
+            }
+            collectionGrid.innerHTML = '';
+            const sorted = [...state.collection].sort((a, b) => b.price - a.price);
+            sorted.forEach(num => {
+                const card = document.createElement('div');
+                const isRecord = num.id === state.recordNumberId;
+                const cls = getCardClass(num);
+                card.className = `card ${cls}${isRecord ? ' record' : ''}`;
+                const regionPart = num.digits.slice(1, 4);
+                const region = REGIONS.find(r => r.code === regionPart);
+                const reason = num.reason || calculatePrice(num.rarityKey, num.digits).reason;
+                card.innerHTML = `
+                    ${isRecord ? '<div class="record-star" title="Рекорд">★</div>' : ''}
+                    <div class="card-number">${formatNumber(num.digits)}</div>
+                    <div class="card-region">${num.rarityKey === 'ghost' ? 'Несуществующий' : (region ? region.name : 'Регион ' + regionPart)}</div>
+                    <div class="card-price" title="${reason}">${num.price} 💰</div>
+                    <div class="card-price-reason">${reason}</div>
+                    <div class="card-actions">
+                        <button class="card-btn sell" data-id="${num.id}">Продать</button>
+                        <button class="card-btn safe" data-id="${num.id}">В сейф</button>
+                        <button class="card-btn sim" data-id="${num.id}">На SIM</button>
+                    </div>
+                `;
+                card.querySelector('.sell').addEventListener('click', (e) => { e.stopPropagation(); sellNumber(num.id); });
+                card.querySelector('.safe').addEventListener('click', (e) => { e.stopPropagation(); moveToSafe(num.id); });
+                card.querySelector('.sim').addEventListener('click', (e) => { e.stopPropagation(); moveToSim(num.id); });
+                collectionGrid.appendChild(card);
+            });
+        }
+
+        function renderSafe() {
+            const capacity = SAFE_CAPACITY + (state.safeCapacityBonus || 0);
+            safeCount.textContent = state.safe.length;
+            safeCapacity.textContent = capacity;
+            if (state.safe.length === 0) {
+                safeGrid.innerHTML = '<div class="empty-safe">Сейф пуст. Переместите номера из коллекции.</div>';
+                return;
+            }
+            safeGrid.innerHTML = '';
+            const sortedSafe = [...state.safe].sort((a, b) => b.price - a.price);
+            sortedSafe.forEach(num => {
+                const card = document.createElement('div');
+                const isRecord = num.id === state.recordNumberId;
+                const ghostClass = num.rarityKey === 'ghost' ? ' ghost' : '';
+                card.className = `safe-card${ghostClass}${isRecord ? ' record' : ''}`;
+                const reason = num.reason || calculatePrice(num.rarityKey, num.digits).reason;
+                card.innerHTML = `
+                    ${isRecord ? '<div class="record-star" title="Рекорд">★</div>' : ''}
+                    <div class="card-number">${formatNumber(num.digits)}</div>
+                    <div class="card-price" title="${reason}">${num.price} 💰</div>
+                    <div class="card-actions">
+                        <button class="card-btn take" data-id="${num.id}">Достать</button>
+                    </div>
+                `;
+                card.querySelector('.take').addEventListener('click', (e) => { e.stopPropagation(); takeFromSafe(num.id); });
+                safeGrid.appendChild(card);
+            });
+        }
+
+        function renderSims() {
+            if (state.sims.length === 0) {
+                simGrid.innerHTML = '<div class="empty-sim">SIM-карт нет. Запишите номер на SIM-карту из коллекции.</div>';
+                return;
+            }
+            simGrid.innerHTML = '';
+            state.sims.forEach(sim => {
+                const card = document.createElement('div');
+                const ghostClass = sim.rarityKey === 'ghost' ? ' ghost' : '';
+                card.className = `sim-card${ghostClass}`;
+                const reason = sim.reason || calculatePrice(sim.rarityKey, sim.digits).reason;
+                card.innerHTML = `
+                    <div class="sim-badge">SIM</div>
+                    <div class="card-number">${formatNumber(sim.digits)}</div>
+                    <div class="card-price" title="${reason}">${sim.price} 💰</div>
+                    <div class="card-actions">
+                        <button class="card-btn take" data-id="${sim.id}">Снять</button>
+                    </div>
+                `;
+                card.querySelector('.take').addEventListener('click', (e) => { e.stopPropagation(); takeFromSim(sim.id); });
+                simGrid.appendChild(card);
+            });
+        }
+
+        function renderUpgrades() {
+            upgradesGrid.innerHTML = '';
+            UPGRADES.forEach(up => {
+                const level = getUpgradeLevel(up.id);
+                const cost = getUpgradeCost(up);
+                const maxed = level >= up.maxLevel;
+                const item = document.createElement('div');
+                item.className = 'upgrade-item';
+                item.innerHTML = `
+                    <div class="upgrade-title">
+                        <span>${up.title}</span>
+                        <span>Ур. ${level}/${up.maxLevel}</span>
+                    </div>
+                    <div class="upgrade-desc">${up.desc}</div>
+                    <button class="upgrade-btn" data-id="${up.id}" ${maxed || state.currency < cost ? 'disabled' : ''}>
+                        ${maxed ? 'Максимум' : `Купить — ${cost}💰`}
+                    </button>
+                `;
+                item.querySelector('.upgrade-btn').addEventListener('click', () => buyUpgrade(up.id));
+                upgradesGrid.appendChild(item);
+            });
+        }
+
+        function renderTasks() {
+            ensureDailyTasks();
+            if (!state.dailyTasks || state.dailyTasks.length === 0) {
+                tasksGrid.innerHTML = '<div class="empty-message">Задания появятся завтра.</div>';
+                return;
+            }
+            tasksGrid.innerHTML = '';
+            state.dailyTasks.forEach(t => {
+                const done = t.progress >= t.target;
+                const claimed = t.claimed;
+                const item = document.createElement('div');
+                item.className = `task-item${done ? ' done' : ''}${claimed ? ' claimed' : ''}`;
+                item.innerHTML = `
+                    <div class="task-title">
+                        <span>${t.title}</span>
+                        <span class="task-reward">+${t.reward}💰</span>
+                    </div>
+                    <div class="task-desc">${t.desc}</div>
+                    <div class="task-progress-row">
+                        <div class="task-progress-bar">
+                            <div class="task-progress-fill" style="width:${Math.min(100, (t.progress / t.target) * 100)}%"></div>
+                        </div>
+                        <span class="task-desc">${t.progress}/${t.target}</span>
+                    </div>
+                    <button class="task-claim-btn" data-id="${t.id}" ${(!done || claimed) ? 'disabled' : ''}>
+                        ${claimed ? 'Получено' : (done ? 'Забрать награду' : 'В процессе')}
+                    </button>
+                `;
+                item.querySelector('.task-claim-btn').addEventListener('click', () => claimDailyTask(t.id));
+                tasksGrid.appendChild(item);
+            });
+            tasksResetInfo.textContent = `Сброс: ${state.dailyDate}`;
+        }
+
+        function renderAchievements() {
+            achievementsGrid.innerHTML = '';
+            let doneCount = 0;
+            ACHIEVEMENTS.forEach(ach => {
+                const prog = Math.min(ach.target, getAchievementProgress(ach));
+                const isDone = prog >= ach.target;
+                const claimed = state.achievements[ach.id] && state.achievements[ach.id].claimed;
+                if (claimed) doneCount++;
+                const item = document.createElement('div');
+                item.className = `ach-item${isDone ? ' done' : ''}${claimed ? ' claimed' : ''}`;
+                item.innerHTML = `
+                    <div class="ach-title">
+                        <span>${ach.title}</span>
+                        <span class="task-reward">+${ach.reward}💰</span>
+                    </div>
+                    <div class="ach-desc">${ach.desc}</div>
+                    <div class="task-progress-row">
+                        <div class="task-progress-bar">
+                            <div class="task-progress-fill" style="width:${Math.min(100, (prog / ach.target) * 100)}%"></div>
+                        </div>
+                        <span class="task-desc">${prog}/${ach.target}</span>
+                    </div>
+                    <button class="task-claim-btn" data-id="${ach.id}" ${(!isDone || claimed) ? 'disabled' : ''}>
+                        ${claimed ? 'Получено' : (isDone ? 'Забрать награду' : 'В процессе')}
+                    </button>
+                `;
+                item.querySelector('.task-claim-btn').addEventListener('click', () => claimAchievement(ach.id));
+                achievementsGrid.appendChild(item);
+            });
+            achievementsDone.textContent = doneCount;
+            achievementsTotal.textContent = ACHIEVEMENTS.length;
+        }
+
+        function renderLeaderboard() {
+            if (!state.leaderboard || state.leaderboard.length === 0) {
+                leaderboardGrid.innerHTML = '<div class="empty-message">Рекордов пока нет.</div>';
+                return;
+            }
+            leaderboardGrid.innerHTML = '';
+            state.leaderboard.forEach((entry, i) => {
+                const row = document.createElement('div');
+                row.className = 'lb-row';
+                row.innerHTML = `
+                    <span class="lb-rank">#${i + 1}</span>
+                    <span class="lb-number">${formatNumber(entry.digits)}</span>
+                    <span class="lb-price">${entry.price} 💰</span>
+                `;
+                leaderboardGrid.appendChild(row);
+            });
+        }
+
+        function renderDailyReward() {
+            ensureDailyReward();
+            if (canClaimDailyReward()) {
+                dailyRewardBanner.style.display = 'flex';
+                dailyRewardText.textContent = `🎁 Ежедневная награда (серия ${state.dailyStreak || 1}): +${100 * Math.min(7, state.dailyStreak || 1)}💰`;
+                dailyRewardBtn.disabled = false;
+            } else {
+                dailyRewardBanner.style.display = 'none';
+            }
+        }
+
         // ============ ИНИЦИАЛИЗАЦИЯ ============
         async function init() {
             try {
@@ -1221,7 +1877,8 @@
                     if (parsed && typeof parsed === 'object') state = { ...state, ...parsed };
                 }
             } catch (e) {}
-            // Восстановить рекорд из коллекции, если не сохранён
+            ensureDailyTasks();
+            ensureDailyReward();
             if (!state.recordPrice && state.collection.length) {
                 let max = 0, maxId = null;
                 state.collection.forEach(n => { if (n.price > max) { max = n.price; maxId = n.id; } });
@@ -1238,6 +1895,11 @@
             quickSellBtn.addEventListener('click', quickSell);
             quickSellMaxPrice.addEventListener('input', updateQuickSellInfo);
             rewardedBtn.addEventListener('click', watchRewardedAd);
+            dailyRewardBtn.addEventListener('click', claimDailyReward);
+            regionSelect.addEventListener('change', () => {
+                state.selectedRegion = regionSelect.value;
+                saveState();
+            });
         }
 
         init();
